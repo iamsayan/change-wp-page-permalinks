@@ -1,0 +1,576 @@
+/*
+ * Settings screen of WP Page Permalink Extension.
+ *
+ * It follows wp-admin: the admin font, its greys and the user's admin color
+ * scheme (--wp-admin-theme-color), so it looks at home next to core screens.
+ */
+
+.cwpp-admin {
+	--cwpp-accent: var(--wp-admin-theme-color, #2271b1);
+	--cwpp-ink: #1d2327;
+	--cwpp-muted: #50575e;
+	--cwpp-subtle: #646970;
+	--cwpp-line: #dcdcde;
+	--cwpp-line-soft: #f0f0f1;
+	--cwpp-field-line: #8c8f94;
+	--cwpp-surface: #fff;
+	--cwpp-danger: #b32d2e;
+	--cwpp-success: #007017;
+	--cwpp-radius: 4px;
+	--cwpp-pad: 24px;
+	--cwpp-mono: Menlo, Consolas, Monaco, monospace;
+
+	margin-left: -20px;
+	color: var(--cwpp-ink);
+}
+
+.cwpp-admin [hidden] {
+	display: none !important;
+}
+
+.cwpp-admin p {
+	margin: 0;
+}
+
+.cwpp-title {
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--cwpp-ink);
+}
+
+/* Header. */
+
+.cwpp-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px var(--cwpp-pad);
+	background: var(--cwpp-surface);
+	border-bottom: 1px solid var(--cwpp-line);
+}
+
+.cwpp-brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.cwpp-brand__icon {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	font-size: 18px;
+	line-height: 28px;
+	text-align: center;
+	color: var(--cwpp-surface);
+	background: var(--cwpp-accent);
+	border-radius: 6px;
+}
+
+.cwpp-brand__name {
+	margin: 0;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.cwpp-brand__version {
+	padding: 4px 6px;
+	font-size: 11px;
+	line-height: 1;
+	color: var(--cwpp-muted);
+	background: var(--cwpp-line-soft);
+	border-radius: 3px;
+}
+
+.cwpp-header__links {
+	display: flex;
+	flex: none;
+	gap: 4px;
+}
+
+.cwpp-header__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 8px;
+	color: var(--cwpp-muted);
+	text-decoration: none;
+	border-radius: 3px;
+}
+
+.cwpp-header__link .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.cwpp-header__link:hover {
+	color: var(--cwpp-accent);
+	background: var(--cwpp-line-soft);
+}
+
+/* Layout. */
+
+.cwpp-wrap {
+	max-width: 1160px;
+	margin: 24px 20px 0 var(--cwpp-pad);
+}
+
+.cwpp-wrap > .wp-header-end {
+	margin: 0;
+	border: 0;
+}
+
+.cwpp-wrap > .notice {
+	margin: 0 0 20px;
+}
+
+.cwpp-wrap > .notice p {
+	margin: .5em 0;
+}
+
+.cwpp-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 260px;
+	gap: var(--cwpp-pad);
+	align-items: start;
+}
+
+.cwpp-preview,
+.cwpp-section,
+.cwpp-card {
+	margin-bottom: 20px;
+	background: var(--cwpp-surface);
+	border: 1px solid var(--cwpp-line);
+	border-radius: var(--cwpp-radius);
+}
+
+/* Preview: the site's own URLs, with the part you control in color. */
+
+.cwpp-preview {
+	padding: 16px var(--cwpp-pad) 8px;
+}
+
+.cwpp-urls {
+	margin: 8px 0 0;
+}
+
+.cwpp-urls__row {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr);
+	gap: 2px 16px;
+	align-items: baseline;
+	padding: 10px 0;
+	border-top: 1px solid var(--cwpp-line-soft);
+}
+
+.cwpp-urls__row:first-child {
+	border-top: 0;
+}
+
+.cwpp-urls dt {
+	color: var(--cwpp-subtle);
+}
+
+.cwpp-urls dd {
+	min-height: 21px;
+	margin: 0;
+	font-family: var(--cwpp-mono);
+	font-size: 14px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.cwpp-urls__home {
+	color: var(--cwpp-subtle);
+}
+
+.cwpp-urls__custom {
+	font-weight: 600;
+	color: var(--cwpp-accent);
+}
+
+/* Sections and rows. */
+
+.cwpp-section__header {
+	padding: 16px var(--cwpp-pad) 14px;
+	border-bottom: 1px solid var(--cwpp-line-soft);
+}
+
+.cwpp-section__header p {
+	margin-top: 4px;
+	color: var(--cwpp-subtle);
+}
+
+.cwpp-field {
+	display: grid;
+	grid-template-columns: 190px minmax(0, 1fr);
+	gap: 8px 24px;
+	margin: 0 var(--cwpp-pad);
+	padding: 20px 0;
+	border-top: 1px solid var(--cwpp-line-soft);
+}
+
+.cwpp-section__header + .cwpp-field {
+	border-top: 0;
+}
+
+.cwpp-field__label {
+	padding-top: 2px;
+	font-weight: 600;
+}
+
+.cwpp-field__label[for="cwpp-structure"],
+.cwpp-field__label[for="cwpp-slug"] {
+	padding-top: 8px;
+}
+
+.cwpp-help,
+.cwpp-note,
+.cwpp-error {
+	max-width: 64ch;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.cwpp-admin .cwpp-help {
+	margin-top: 8px;
+	color: var(--cwpp-subtle);
+}
+
+.cwpp-help code {
+	font-size: 12px;
+}
+
+.cwpp-admin .cwpp-note {
+	margin-top: 12px;
+	padding: 8px 12px;
+	background: #fcf9e8;
+	border-left: 3px solid #dba617;
+}
+
+.cwpp-admin .cwpp-error {
+	margin-top: 6px;
+	color: var(--cwpp-danger);
+}
+
+.cwpp-empty {
+	padding: 20px var(--cwpp-pad);
+}
+
+.cwpp-empty p {
+	max-width: 64ch;
+	margin-bottom: 12px;
+	color: var(--cwpp-muted);
+}
+
+/* Text field with the site address in front. */
+
+.cwpp-url-input {
+	display: flex;
+	max-width: 560px;
+	background: var(--cwpp-surface);
+	border: 1px solid var(--cwpp-field-line);
+	border-radius: var(--cwpp-radius);
+}
+
+.cwpp-url-input:focus-within {
+	border-color: var(--cwpp-accent);
+	box-shadow: 0 0 0 1px var(--cwpp-accent);
+}
+
+.cwpp-url-input.is-invalid {
+	border-color: var(--cwpp-danger);
+}
+
+.cwpp-url-input__prefix {
+	flex: 0 1 auto;
+	max-width: 50%;
+	padding: 0 10px;
+	overflow: hidden;
+	font-family: var(--cwpp-mono);
+	font-size: 13px;
+	line-height: 36px;
+	color: var(--cwpp-subtle);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	background: #f6f7f7;
+	border-right: 1px solid var(--cwpp-line);
+	border-radius: 3px 0 0 3px;
+}
+
+.cwpp-url-input input[type="text"] {
+	flex: 1 1 0;
+	min-width: 0;
+	min-height: 36px;
+	margin: 0;
+	padding: 0 10px;
+	font-family: var(--cwpp-mono);
+	font-size: 13px;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	outline: 0;
+}
+
+/* Structure buttons. */
+
+.cwpp-presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.cwpp-preset {
+	padding: 4px 10px;
+	font-size: 12px;
+	line-height: 18px;
+	color: var(--cwpp-ink);
+	background: var(--cwpp-surface);
+	border: 1px solid var(--cwpp-line);
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.cwpp-preset--code {
+	font-family: var(--cwpp-mono);
+}
+
+.cwpp-preset:hover {
+	color: var(--cwpp-accent);
+	border-color: var(--cwpp-accent);
+}
+
+.cwpp-preset[aria-pressed="true"] {
+	color: var(--cwpp-surface);
+	background: var(--cwpp-accent);
+	border-color: var(--cwpp-accent);
+}
+
+/* Switch: a styled checkbox that stays focusable. */
+
+.cwpp-toggle {
+	position: relative;
+	display: inline-block;
+	width: 36px;
+	height: 20px;
+	vertical-align: middle;
+}
+
+.cwpp-toggle input.cwpp-toggle__input {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.cwpp-toggle__track {
+	display: block;
+	box-sizing: border-box;
+	width: 36px;
+	height: 20px;
+	background: var(--cwpp-surface);
+	border: 1px solid var(--cwpp-ink);
+	border-radius: 10px;
+	transition: background-color .15s ease, border-color .15s ease;
+}
+
+.cwpp-toggle__track::before {
+	content: "";
+	display: block;
+	width: 12px;
+	height: 12px;
+	margin: 3px;
+	background: var(--cwpp-ink);
+	border-radius: 50%;
+	transition: transform .15s ease, background-color .15s ease;
+}
+
+.cwpp-toggle__input:checked + .cwpp-toggle__track {
+	background: var(--cwpp-accent);
+	border-color: var(--cwpp-accent);
+}
+
+.cwpp-toggle__input:checked + .cwpp-toggle__track::before {
+	background: var(--cwpp-surface);
+	transform: translateX(16px);
+}
+
+.cwpp-toggle__input:focus-visible + .cwpp-toggle__track,
+.cwpp-preset:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 2px var(--cwpp-surface), 0 0 0 4px var(--cwpp-accent);
+}
+
+/* Save bar: stays in view while the form is. */
+
+.cwpp-savebar {
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 16px;
+	margin-bottom: 20px;
+	padding: 12px var(--cwpp-pad);
+	background: var(--cwpp-surface);
+	border: 1px solid var(--cwpp-line);
+	border-radius: var(--cwpp-radius);
+	box-shadow: 0 -2px 8px rgba(30, 35, 39, .06);
+}
+
+.cwpp-savebar__status {
+	flex: 1;
+	color: var(--cwpp-muted);
+}
+
+.cwpp-savebar__status.is-saved {
+	color: var(--cwpp-success);
+}
+
+.cwpp-savebar__status.is-error {
+	color: var(--cwpp-danger);
+}
+
+.cwpp-savebar__status ul {
+	margin: 4px 0 0;
+}
+
+.cwpp-savebar__status li {
+	margin: 0;
+}
+
+/* Questions. */
+
+.cwpp-faq {
+	padding: 4px var(--cwpp-pad);
+}
+
+.cwpp-faq details + details {
+	border-top: 1px solid var(--cwpp-line-soft);
+}
+
+.cwpp-faq summary {
+	padding: 12px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.cwpp-faq summary:hover {
+	color: var(--cwpp-accent);
+}
+
+.cwpp-faq details p {
+	max-width: 68ch;
+	margin-bottom: 14px;
+	color: var(--cwpp-muted);
+}
+
+/* Sidebar. */
+
+.cwpp-card {
+	padding: 16px 20px;
+}
+
+.cwpp-card p {
+	margin-top: 6px;
+	color: var(--cwpp-subtle);
+}
+
+.cwpp-card ul {
+	margin: 6px 0 0;
+}
+
+.cwpp-card li {
+	margin: 0;
+}
+
+.cwpp-card li a {
+	display: block;
+	padding: 4px 0;
+	text-decoration: none;
+}
+
+.cwpp-card .cwpp-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+@media screen and (max-width: 1100px) {
+	.cwpp-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cwpp-sidebar {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+		gap: 0 20px;
+		align-items: start;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.cwpp-admin {
+		--cwpp-pad: 16px;
+
+		margin-left: -10px;
+	}
+
+	.cwpp-wrap {
+		margin: 16px 10px 0;
+	}
+
+	.cwpp-header__link span:not(.dashicons) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.cwpp-header__link .dashicons {
+		width: 20px;
+		height: 20px;
+		font-size: 20px;
+	}
+
+	.cwpp-field,
+	.cwpp-urls__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cwpp-url-input input[type="text"] {
+		font-size: 16px;
+	}
+
+	.cwpp-url-input__prefix {
+		max-width: 40%;
+		line-height: 40px;
+	}
+
+	.cwpp-preset {
+		padding: 8px 12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cwpp-toggle__track,
+	.cwpp-toggle__track::before {
+		transition: none;
+	}
+}

@@ -1,0 +1,19 @@
+- [Home](/README.md)
+- **Getting started**
+  - [Introduction](/getting-started/introduction.md)
+  - [Installation](/getting-started/installation.md)
+  - [Quick start](/getting-started/quick-start.md)
+- **Features**
+  - [Page URLs](/features/page-urls.md)
+  - [Trailing slashes](/features/trailing-slashes.md)
+  - [Posts page URL](/features/posts-page.md)
+  - [Media files](/features/media-files.md)
+- **Settings**
+  - [Settings screen](/settings/settings-screen.md)
+- **Help**
+  - [FAQ](/help/faq.md)
+  - [Troubleshooting](/help/troubleshooting.md)
+  - [Changelog](/help/changelog.md)
+- **Developers**
+  - [Hooks](/developers/hooks.md)
+  - [Data reference](/developers/data-reference.md)

@@ -1,0 +1,258 @@
+<?php
+/**
+ * The settings screen. Included by SettingsPage::render().
+ *
+ * @var \Cwpp\Admin\Fields $fields Prints the form fields.
+ * @var array{group: string, presets: string[], structure: string, slug: string, home: string, pretty: bool, site_slash: bool, posts_page: string, example: string} $view
+ * @var array<string, bool> $is_on Switches by settings key.
+ *
+ * @package Cwpp
+ */
+
+declare( strict_types=1 );
+
+use Cwpp\Plugin;
+use Cwpp\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+$has_posts_page = '' !== $view['posts_page'];
+?>
+<div class="cwpp-admin">
+	<header class="cwpp-header">
+		<div class="cwpp-brand">
+			<span class="cwpp-brand__icon dashicons dashicons-admin-links" aria-hidden="true"></span>
+			<h1 class="cwpp-brand__name">WP Page Permalink Extension</h1>
+			<span class="cwpp-brand__version"><?php echo esc_html( CWPP_VERSION ); ?></span>
+		</div>
+		<div class="cwpp-header__links">
+			<a class="cwpp-header__link" href="<?php echo esc_url( Plugin::docs_url() ); ?>" target="_blank" rel="noopener"><span class="dashicons dashicons-book" aria-hidden="true"></span><span><?php esc_html_e( 'Documentation', 'change-wp-page-permalinks' ); ?></span></a>
+			<a class="cwpp-header__link" href="https://wordpress.org/support/plugin/change-wp-page-permalinks/" target="_blank" rel="noopener"><span class="dashicons dashicons-sos" aria-hidden="true"></span><span><?php esc_html_e( 'Support', 'change-wp-page-permalinks' ); ?></span></a>
+		</div>
+	</header>
+
+	<div class="wrap cwpp-wrap">
+		<?php // WordPress moves admin notices below this line. ?>
+		<hr class="wp-header-end">
+
+		<?php if ( ! $view['pretty'] ) : ?>
+			<div class="notice notice-warning inline">
+				<p>
+					<?php esc_html_e( 'Your site uses plain permalinks (?page_id=123), so these settings have no effect yet. Choose any other permalink structure first.', 'change-wp-page-permalinks' ); ?>
+					<a href="<?php echo esc_url( admin_url( 'options-permalink.php' ) ); ?>"><?php esc_html_e( 'Open Permalinks', 'change-wp-page-permalinks' ); ?></a>
+				</p>
+			</div>
+		<?php endif; ?>
+
+		<div class="cwpp-layout">
+			<main class="cwpp-main">
+				<section class="cwpp-preview" aria-labelledby="cwpp-preview-title"
+					data-home="<?php echo esc_attr( $view['home'] ); ?>"
+					data-site-slash="<?php echo $view['site_slash'] ? '1' : ''; ?>">
+					<h2 id="cwpp-preview-title" class="cwpp-title"><?php esc_html_e( 'Your URLs', 'change-wp-page-permalinks' ); ?></h2>
+					<dl class="cwpp-urls">
+						<div class="cwpp-urls__row">
+							<dt><?php esc_html_e( 'Page', 'change-wp-page-permalinks' ); ?></dt>
+							<dd data-url="page" data-path="<?php echo esc_attr( rawurldecode( $view['example'] ) ); ?>"></dd>
+						</div>
+						<div class="cwpp-urls__row">
+							<dt><?php esc_html_e( 'Child page', 'change-wp-page-permalinks' ); ?></dt>
+							<dd data-url="page" data-path="<?php echo esc_attr( rawurldecode( $view['example'] ) . '/' . _x( 'child-page', 'example slug', 'change-wp-page-permalinks' ) ); ?>"></dd>
+						</div>
+						<?php if ( $has_posts_page ) : ?>
+							<div class="cwpp-urls__row">
+								<dt><?php esc_html_e( 'Posts page', 'change-wp-page-permalinks' ); ?></dt>
+								<dd data-url="posts" data-path="<?php echo esc_attr( rawurldecode( $view['posts_page'] ) ); ?>"></dd>
+							</div>
+						<?php endif; ?>
+					</dl>
+					<noscript><p><?php esc_html_e( 'Turn on JavaScript to see a preview of your URLs.', 'change-wp-page-permalinks' ); ?></p></noscript>
+				</section>
+
+				<form id="cwpp-form" method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
+					<?php settings_fields( $view['group'] ); ?>
+
+					<section class="cwpp-section">
+						<div class="cwpp-section__header">
+							<h2 class="cwpp-title"><?php esc_html_e( 'Page URLs', 'change-wp-page-permalinks' ); ?></h2>
+							<p><?php esc_html_e( 'Applies to all pages. Posts and other content keep their URLs.', 'change-wp-page-permalinks' ); ?></p>
+						</div>
+
+						<div class="cwpp-field">
+							<label class="cwpp-field__label" for="cwpp-structure"><?php esc_html_e( 'Page URL Structure', 'change-wp-page-permalinks' ); ?></label>
+							<div class="cwpp-field__control">
+								<div class="cwpp-url-input">
+									<span class="cwpp-url-input__prefix" title="<?php echo esc_attr( $view['home'] ); ?>"><?php echo esc_html( untrailingslashit( (string) preg_replace( '#^https?://#', '', $view['home'] ) ) ); ?></span>
+									<input type="text" id="cwpp-structure" class="code" name="<?php echo esc_attr( $fields->name( Settings::STRUCTURE ) ); ?>" value="<?php echo esc_attr( $view['structure'] ); ?>" placeholder="/%pagename%" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cwpp-structure-error cwpp-structure-help">
+								</div>
+								<p id="cwpp-structure-error" class="cwpp-error" role="alert" hidden></p>
+								<div class="cwpp-presets" role="group" aria-label="<?php esc_attr_e( 'Common structures', 'change-wp-page-permalinks' ); ?>" hidden>
+									<button type="button" class="cwpp-preset" data-structure=""><?php esc_html_e( 'No extension', 'change-wp-page-permalinks' ); ?></button>
+									<?php foreach ( $view['presets'] as $extension ) : ?>
+										<button type="button" class="cwpp-preset cwpp-preset--code" data-structure="<?php echo esc_attr( '/' . Settings::PAGE_TAG . $extension ); ?>"><?php echo esc_html( $extension ); ?></button>
+									<?php endforeach; ?>
+								</div>
+								<p id="cwpp-structure-help" class="cwpp-help">
+									<?php
+									printf(
+										/* translators: 1: the %pagename% tag, 2: example structure. */
+										esc_html__( '%1$s is the page name. You can add folders too, as in %2$s. Leave the field empty for the WordPress default.', 'change-wp-page-permalinks' ),
+										'<code>' . esc_html( Settings::PAGE_TAG ) . '</code>',
+										'<code>/pages/' . esc_html( Settings::PAGE_TAG ) . '.html</code>'
+									);
+									?>
+								</p>
+								<p id="cwpp-php-note" class="cwpp-note" hidden><?php esc_html_e( 'Some servers look for a real file when a URL ends in .php. Open a page after you save; if it is not found, ask your host to send .php requests for missing files to WordPress.', 'change-wp-page-permalinks' ); ?></p>
+							</div>
+						</div>
+
+						<?php if ( $view['site_slash'] ) : ?>
+							<div class="cwpp-field">
+								<label class="cwpp-field__label" for="<?php echo esc_attr( Settings::PAGE_NO_SLASH ); ?>"><?php esc_html_e( 'Remove Trailing Slash', 'change-wp-page-permalinks' ); ?></label>
+								<div class="cwpp-field__control">
+									<?php $fields->toggle( Settings::PAGE_NO_SLASH, $is_on[ Settings::PAGE_NO_SLASH ], 'cwpp-page-slash-help' ); ?>
+									<p id="cwpp-page-slash-help" class="cwpp-help"><?php esc_html_e( 'Your permalinks end with a slash. Turn this on to end page URLs without one.', 'change-wp-page-permalinks' ); ?></p>
+								</div>
+							</div>
+						<?php else : ?>
+							<?php $fields->keep( Settings::PAGE_NO_SLASH, $is_on[ Settings::PAGE_NO_SLASH ] ? '1' : '' ); ?>
+						<?php endif; ?>
+					</section>
+
+					<section class="cwpp-section">
+						<div class="cwpp-section__header">
+							<h2 class="cwpp-title"><?php esc_html_e( 'Posts Page URL', 'change-wp-page-permalinks' ); ?></h2>
+							<p><?php esc_html_e( 'The page that lists your latest posts can have a URL of its own.', 'change-wp-page-permalinks' ); ?></p>
+						</div>
+
+						<?php if ( $has_posts_page ) : ?>
+							<div class="cwpp-field">
+								<label class="cwpp-field__label" for="<?php echo esc_attr( Settings::POSTS_CUSTOM_SLUG ); ?>"><?php esc_html_e( 'Use a Custom URL', 'change-wp-page-permalinks' ); ?></label>
+								<div class="cwpp-field__control">
+									<?php $fields->toggle( Settings::POSTS_CUSTOM_SLUG, $is_on[ Settings::POSTS_CUSTOM_SLUG ], 'cwpp-custom-help' ); ?>
+									<p id="cwpp-custom-help" class="cwpp-help"><?php esc_html_e( 'Off: the posts page follows the structure above, like any other page.', 'change-wp-page-permalinks' ); ?></p>
+								</div>
+							</div>
+
+							<div class="cwpp-field" data-needs-custom>
+								<label class="cwpp-field__label" for="cwpp-slug"><?php esc_html_e( 'Custom Slug', 'change-wp-page-permalinks' ); ?></label>
+								<div class="cwpp-field__control">
+									<div class="cwpp-url-input">
+										<span class="cwpp-url-input__prefix" title="<?php echo esc_attr( $view['home'] ); ?>"><?php echo esc_html( (string) preg_replace( '#^https?://#', '', $view['home'] ) ); ?></span>
+										<input type="text" id="cwpp-slug" class="code" name="<?php echo esc_attr( $fields->name( Settings::POSTS_SLUG ) ); ?>" value="<?php echo esc_attr( $view['slug'] ); ?>" placeholder="blog" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cwpp-slug-help">
+									</div>
+									<p id="cwpp-slug-help" class="cwpp-help">
+										<?php
+										printf(
+											/* translators: 1 and 2: example slugs. */
+											esc_html__( 'For example %1$s or %2$s, without folders.', 'change-wp-page-permalinks' ),
+											'<code>blog</code>',
+											'<code>news.html</code>'
+										);
+										?>
+									</p>
+								</div>
+							</div>
+
+							<div class="cwpp-field" data-needs-custom>
+								<label class="cwpp-field__label" for="<?php echo esc_attr( Settings::POSTS_REDIRECT ); ?>"><?php esc_html_e( 'Redirect the Original URL', 'change-wp-page-permalinks' ); ?></label>
+								<div class="cwpp-field__control">
+									<?php $fields->toggle( Settings::POSTS_REDIRECT, $is_on[ Settings::POSTS_REDIRECT ], 'cwpp-redirect-help' ); ?>
+									<p id="cwpp-redirect-help" class="cwpp-help"><?php esc_html_e( 'Send visitors and search engines from the original URL to the custom one (301 redirect).', 'change-wp-page-permalinks' ); ?></p>
+								</div>
+							</div>
+
+							<?php if ( $view['site_slash'] ) : ?>
+								<div class="cwpp-field">
+									<label class="cwpp-field__label" for="<?php echo esc_attr( Settings::POSTS_NO_SLASH ); ?>"><?php esc_html_e( 'Remove Trailing Slash', 'change-wp-page-permalinks' ); ?></label>
+									<div class="cwpp-field__control">
+										<?php $fields->toggle( Settings::POSTS_NO_SLASH, $is_on[ Settings::POSTS_NO_SLASH ], 'cwpp-posts-slash-help' ); ?>
+										<p id="cwpp-posts-slash-help" class="cwpp-help"><?php esc_html_e( 'End the posts page URL without a slash.', 'change-wp-page-permalinks' ); ?></p>
+									</div>
+								</div>
+								<?php $fields->keep( Settings::POSTS_ADD_SLASH, $is_on[ Settings::POSTS_ADD_SLASH ] ? '1' : '' ); ?>
+							<?php else : ?>
+								<div class="cwpp-field" data-needs-custom>
+									<label class="cwpp-field__label" for="<?php echo esc_attr( Settings::POSTS_ADD_SLASH ); ?>"><?php esc_html_e( 'Add Trailing Slash', 'change-wp-page-permalinks' ); ?></label>
+									<div class="cwpp-field__control">
+										<?php $fields->toggle( Settings::POSTS_ADD_SLASH, $is_on[ Settings::POSTS_ADD_SLASH ], 'cwpp-posts-slash-help' ); ?>
+										<p id="cwpp-posts-slash-help" class="cwpp-help"><?php esc_html_e( 'End the posts page URL with a slash. Your other permalinks have none.', 'change-wp-page-permalinks' ); ?></p>
+									</div>
+								</div>
+								<?php $fields->keep( Settings::POSTS_NO_SLASH, $is_on[ Settings::POSTS_NO_SLASH ] ? '1' : '' ); ?>
+							<?php endif; ?>
+						<?php else : ?>
+							<div class="cwpp-empty">
+								<p><?php esc_html_e( 'Your homepage shows your latest posts, so there is no separate posts page. Choose a static homepage and a posts page to use these settings.', 'change-wp-page-permalinks' ); ?></p>
+								<a class="button" href="<?php echo esc_url( admin_url( 'options-reading.php' ) ); ?>"><?php esc_html_e( 'Open Reading Settings', 'change-wp-page-permalinks' ); ?></a>
+							</div>
+							<?php
+							foreach ( [ Settings::POSTS_CUSTOM_SLUG, Settings::POSTS_REDIRECT, Settings::POSTS_NO_SLASH, Settings::POSTS_ADD_SLASH ] as $key ) {
+								$fields->keep( $key, $is_on[ $key ] ? '1' : '' );
+							}
+							$fields->keep( Settings::POSTS_SLUG, $view['slug'] );
+							?>
+						<?php endif; ?>
+					</section>
+
+					<div class="cwpp-savebar">
+						<div class="cwpp-savebar__status" role="status" aria-live="polite"></div>
+						<?php submit_button( __( 'Save Changes', 'change-wp-page-permalinks' ), 'primary', 'cwpp-save', false ); ?>
+					</div>
+				</form>
+
+				<section class="cwpp-section">
+					<div class="cwpp-section__header">
+						<h2 class="cwpp-title"><?php esc_html_e( 'Common Questions', 'change-wp-page-permalinks' ); ?></h2>
+					</div>
+					<div class="cwpp-faq">
+						<details>
+							<summary><?php esc_html_e( 'A page shows "not found" after I changed the structure.', 'change-wp-page-permalinks' ); ?></summary>
+							<p><?php esc_html_e( 'Clear your caching plugin first. Then click Save Changes here again: it always rebuilds the rewrite rules, even when nothing changed.', 'change-wp-page-permalinks' ); ?></p>
+						</details>
+						<details>
+							<summary><?php esc_html_e( 'What happens to links to my old page URLs?', 'change-wp-page-permalinks' ); ?></summary>
+							<p><?php esc_html_e( 'WordPress may guess the new address, but does not promise it. If other sites link to your pages, add 301 redirects from the old URLs with a redirect plugin.', 'change-wp-page-permalinks' ); ?></p>
+						</details>
+						<details>
+							<summary><?php esc_html_e( 'Can I use an extension on some pages only?', 'change-wp-page-permalinks' ); ?></summary>
+							<p><?php esc_html_e( 'No. WordPress has one structure for all pages.', 'change-wp-page-permalinks' ); ?></p>
+						</details>
+						<details>
+							<summary><?php esc_html_e( 'How do I go back to the default URLs?', 'change-wp-page-permalinks' ); ?></summary>
+							<p><?php esc_html_e( 'Choose No extension and save, or deactivate the plugin.', 'change-wp-page-permalinks' ); ?></p>
+						</details>
+					</div>
+				</section>
+			</main>
+
+			<aside class="cwpp-sidebar" aria-label="<?php esc_attr_e( 'Help and support', 'change-wp-page-permalinks' ); ?>">
+				<div class="cwpp-card">
+					<h2 class="cwpp-title"><?php esc_html_e( 'Documentation', 'change-wp-page-permalinks' ); ?></h2>
+					<ul>
+						<li><a href="<?php echo esc_url( Plugin::docs_url( 'getting-started/quick-start.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Quick start', 'change-wp-page-permalinks' ); ?></a></li>
+						<li><a href="<?php echo esc_url( Plugin::docs_url( 'help/faq.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'FAQ', 'change-wp-page-permalinks' ); ?></a></li>
+						<li><a href="<?php echo esc_url( Plugin::docs_url( 'help/troubleshooting.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Troubleshooting', 'change-wp-page-permalinks' ); ?></a></li>
+					</ul>
+				</div>
+				<div class="cwpp-card">
+					<h2 class="cwpp-title"><?php esc_html_e( 'Support the plugin', 'change-wp-page-permalinks' ); ?></h2>
+					<p><?php esc_html_e( 'It is free. A review helps others find it, and a donation supports its development.', 'change-wp-page-permalinks' ); ?></p>
+					<p class="cwpp-card__actions">
+						<a class="button" href="https://wordpress.org/support/plugin/change-wp-page-permalinks/reviews/#new-post" target="_blank" rel="noopener"><?php esc_html_e( 'Write a review', 'change-wp-page-permalinks' ); ?></a>
+						<a class="button" href="https://www.paypal.me/iamsayan/" target="_blank" rel="noopener"><?php esc_html_e( 'Buy me a coffee', 'change-wp-page-permalinks' ); ?></a>
+					</p>
+				</div>
+				<div class="cwpp-card">
+					<h2 class="cwpp-title"><?php esc_html_e( 'More plugins by Sayan Datta', 'change-wp-page-permalinks' ); ?></h2>
+					<ul>
+						<li><a href="https://wordpress.org/plugins/wp-last-modified-info/" target="_blank" rel="noopener">WP Last Modified Info</a></li>
+						<li><a href="https://wordpress.org/plugins/wp-auto-republish/" target="_blank" rel="noopener">RevivePress</a></li>
+						<li><a href="https://wordpress.org/plugins/migrate-wp-cron-to-action-scheduler/" target="_blank" rel="noopener">Advanced Cron Scheduler</a></li>
+						<li><a href="https://wordpress.org/plugins/simple-posts-ticker/" target="_blank" rel="noopener">Simple Posts Ticker</a></li>
+					</ul>
+				</div>
+			</aside>
+		</div>
+	</div>
+</div>

@@ -1,6 +1,39 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 2.0.0
+Release Date: Unreleased
+
+**Security**
+
+* Security: Any logged-in user, also a subscriber, could make the site rebuild its rewrite rules (CVE-2025-14172). The AJAX action is gone; saving settings now checks a nonce and the user's permission.
+* Security: Settings are cleaned when they are saved and read, and escaped when they are shown. Before, a saved value could run scripts on the settings screen.
+* Security: Answering the review and donation notices now needs the permission to manage options.
+
+**New**
+
+* Added: A new settings screen that matches WordPress, with a live preview of your own page URLs and buttons for common extensions.
+* Added: Messages when a structure cannot be used, and when the custom posts page URL hides another page or post.
+* Added: The `cwpp/page_structure` and `cwpp/hide_notice` filters.
+* Added: [Documentation](https://github.com/iamsayan/change-wp-page-permalinks/blob/master/docs/README.md).
+
+**Improvements**
+
+* Improved: The plugin is rewritten from scratch. Your settings and URLs stay the same.
+* Improved: Uploading a file no longer rebuilds the rewrite rules, and the rules no longer hold one entry per media file. Sites with many files are faster.
+* Improved: The redirect to the custom posts page URL also covers its older posts pages and keeps parameters such as `utm_source`.
+* Improved: The review and donation notices show one at a time, only on the Dashboard, Plugins and settings screens.
+* Improved: Requires WordPress 6.0 and PHP 7.4. Tested with WordPress 7.2 and PHP 8.6.
+
+**Bug fixes**
+
+* Fixed: Page links were broken on sites with plain permalinks.
+* Fixed: The custom posts page URL redirected forever when it was the same as the original URL.
+* Fixed: The link to the custom posts page left out `index.php` on sites with `index.php` permalinks.
+* Fixed: Links to attachment pages were wrong when no custom structure was set, and a file could hide a post with the same slug.
+* Fixed: Settings that were not visible were lost on save.
+* Fixed: PHP warnings when the plugin had no saved settings.
+
 ## 1.5.4
 
 * Compatibility with WordPress 5.3.

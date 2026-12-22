@@ -1,64 +1,86 @@
 # WP Page Permalink Extension
 
-This plugin helps to change WordPress Page Permalinks structure, which is not customizable by default.
+Add an extension such as **`.html`** to the URLs of your WordPress **pages**,
+or set your own page permalink structure: `/about.html` instead of `/about/`.
 
-## Description
+![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-blue)
+![PHP](https://img.shields.io/badge/PHP-7.4%2B-blue)
+[![Lint](https://github.com/iamsayan/change-wp-page-permalinks/actions/workflows/lint.yml/badge.svg)](https://github.com/iamsayan/change-wp-page-permalinks/actions/workflows/lint.yml)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-green)](license.txt)
 
-Converting an old HTML, PHP, or ASP site to WordPress? WP Page Extension will let you create pages inside of WordPress and give them an extension you want. It will help your site never lose any old backlinks and SEO. You can choose any page to have any extension. Choices are: .html, .htm, .php, .xml, .shtml and .asp. If you don't pick an extension then it will just default to no extension.
+**[📖 Documentation](docs/README.md)** ·
+[WordPress.org](https://wordpress.org/plugins/change-wp-page-permalinks/) ·
+[Support forum](https://wordpress.org/support/plugin/change-wp-page-permalinks/) ·
+[Changelog](CHANGELOG.md)
 
-Unlike other similar plugins, this one allows you to choose the extension with no pre-determined options. And you can change it anytime. This is particularly handy if you manage multiple sites since you can use the same plugin on all of them.
+> [!IMPORTANT]
+> Versions 1.5.4 and older have a security issue
+> ([CVE-2025-14172](https://nvd.nist.gov/vuln/detail/CVE-2025-14172)). Update
+> to 2.0.0 or later.
 
-WordPress page permalink structure or extension is not customizable by default. This plugin helps to add anything like .html, .php as WordPress Page Extention and this plugin provides an easy way to change it once for all pages.
+## Why
 
-#### What does this plugin do?
+WordPress lets you choose the URLs of posts, but not of pages. When you move
+an old HTML, PHP or ASP site to WordPress, this plugin lets the new pages keep
+the old URLs, so links, bookmarks and search results keep working.
 
-This plugin helps to add anything like .html, .php, .aspx, .htm, .asp, .shtml as WordPress Page Extention on a WordPress site running 4.0 and beyond.
+## Features
 
-* Allows you to set custom page permalink structure and add an extension to pages.
-* Allows you to remove trailing slashes automatically from WordPress page permalink structure.
-* Allows you to set custom permalink structure for WordPress static posts page.
+- **Any extension** for page URLs: `.html`, `.htm`, `.php`, `.asp`, `.aspx`,
+  `.shtml` or your own.
+- **Folders**, as in `/pages/about.html`.
+- A **live preview** with your site's own URLs.
+- **Remove the trailing slash** from page URLs.
+- A **custom URL for the posts page**, such as `/news.html`, with an optional
+  301 redirect.
+- Child pages and media attachment pages keep working. Multisite is supported.
 
-#### Compatibility
+## Requirements
 
-This plugin is tested with many popular SEO plugins like Yoast SEO, SEOPress etc. and fully compatible with WordPress Version 4.0 and beyond and also compatible with any WordPress theme.
+- WordPress 6.0 or later.
+- PHP 7.4 or later.
+- Any permalink structure except **Plain**.
 
-#### Support
-* Community support via the [support forums](https://wordpress.org/support/plugin/change-wp-page-permalinks) at wordpress.org.
+## Quick start
 
-## Installation ##
+1. Install and activate the plugin
+   ([how](docs/getting-started/installation.md)).
+2. Go to **Settings → WP Page Extension**.
+3. Under **Page URL Structure**, click **.html**.
+4. Check the URLs in the preview and click **Save Changes**.
 
-### From within WordPress ###
-1. Visit 'Plugins > Add New'.
-1. Search for 'WP Page Permalink Extension'.
-1. Activate WP Page Permalink Extension from your Plugins page.
-1. Go to "after activation" below.
+| Structure | The page "About" | Its child page "Team" |
+| --- | --- | --- |
+| `/%pagename%.html` | `/about.html` | `/about/team.html` |
+| `/pages/%pagename%` | `/pages/about` | `/pages/about/team` |
 
-### Manually ###
-1. Upload the `change-wp-page-permalinks` folder to the `/wp-content/plugins/` directory.
-1. Activate WP Page Permalink Extension plugin through the 'Plugins' menu in WordPress.
-1. Go to "after activation" below.
+> [!CAUTION]
+> This changes the URL of every page. See
+> [Old URLs](docs/features/page-urls.md#old-urls) if other sites link to yours.
 
-### After activation ###
-1. After activation go to 'Settings > Facebook Comments'.
-1. Enable/disable options and save changes.
+## For developers
 
-### Frequently Asked Questions ###
+- [Hooks](docs/developers/hooks.md) and
+  [data reference](docs/developers/data-reference.md).
+- [AGENTS.md](AGENTS.md): project layout, how the plugin works, rules and the
+  release steps.
 
-#### How to set custom page extension?
+There is no build step for the assets. To check your changes:
 
-Go to 'Settings > WP Page Permalink' and enter your custom page permalink and hit 'save changes'.
+```bash
+composer tools      # once: install phpcs, phpcbf and PHPStan into tools/
+composer check      # phpcs, PHPStan and the docs links
+composer fix        # fix what phpcbf can
+```
 
-#### Is there an admin interface for this plugin?
+## Contributing
 
-Yes. You can access this from 'Settings > WP Page Permalink'
+Bug reports and pull requests are welcome. Open an
+[issue](https://github.com/iamsayan/change-wp-page-permalinks/issues), or fork
+the repository and create a branch from `master`. A change users can notice
+also updates the changelogs and the docs.
 
-#### How to check this is working?
+## License
 
-Open any page of your website and you can see the change.
-
-#### The plugin isn't working or have a bug? ####
-
-Post detailed information about the issue in the [support forum](https://wordpress.org/support/plugin/change-wp-page-permalinks) and I will work to fix it.
-
-## Changelog ##
-[View Changelog](CHANGELOG.md)
+WP Page Permalink Extension is free software, released under the
+[GNU General Public License v3](license.txt).

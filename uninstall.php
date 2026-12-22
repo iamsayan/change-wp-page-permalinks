@@ -1,40 +1,48 @@
 <?php
 /**
- * Runs on Uninstall of WP Page Permalink Extension
+ * Deletes the plugin's options, on every site of a network.
  *
- * @package   WP Page Permalink Extension
- * @author    Sayan Datta
- * @license   http://www.gnu.org/licenses/gpl.html
+ * @package Cwpp
  */
 
-// Exit if accessed directly
-if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
+declare( strict_types=1 );
 
-// Make sure that we are uninstalling
-if ( !defined( 'WP_UNINSTALL_PLUGIN' ) ) 
-    exit();
+defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-// Leave no trail
-$plugin_option = 'cwpp_cus_extension';
+( static function (): void {
+	$delete_options = static function (): void {
+		$options = [
+			'cwpp_cus_extension',
+			'cwpp_plugin_installed_time',
+			'cwpp_plugin_dismiss_rating_notice',
+			'cwpp_plugin_no_thanks_rating_notice',
+			'cwpp_plugin_dismissed_time',
+			'cwpp_plugin_installed_time_donate',
+			'cwpp_plugin_dismiss_donate_notice',
+			'cwpp_plugin_no_thanks_donate_notice',
+			'cwpp_plugin_dismissed_time_donate',
+		];
 
-if ( !is_multisite() ) {
-	
-    delete_option( $plugin_option );
+		foreach ( $options as $option ) {
+			delete_option( $option );
+		}
+	};
 
-} else { 
+	if ( ! is_multisite() ) {
+		$delete_options();
+		return;
+	}
 
-	// This is a multisite
-	//
-	// @since 1.4.3
-	
-    global $wpdb;
-	
-    $blog_ids = $wpdb->get_col( "SELECT blog_id FROM $wpdb->blogs" );
-    $original_blog_id = get_current_blog_id();
-    foreach ( $blog_ids as $blog_id ) {
-		
-        switch_to_blog( $blog_id );
-		delete_option( $plugin_option );
-    }
-    switch_to_blog( $original_blog_id );
-}
+	$site_ids = get_sites(
+		[
+			'fields' => 'ids',
+			'number' => 0,
+		]
+	);
+
+	foreach ( $site_ids as $site_id ) {
+		switch_to_blog( $site_id );
+		$delete_options();
+		restore_current_blog();
+	}
+} )();

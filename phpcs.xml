@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<ruleset name="WP Page Permalink Extension">
+	<description>Coding standard. Run with `composer lint`, fix with `composer fix`.</description>
+
+	<file>.</file>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>/dist/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="./"/>
+	<arg name="parallel" value="4"/>
+	<arg name="colors"/>
+	<arg value="ps"/>
+
+	<config name="minimum_wp_version" value="6.0"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress">
+		<!-- PSR-4 file names (inc/Settings.php), loaded by Composer. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- Short arrays. -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<!-- Hooks are named cwpp/name. -->
+		<exclude name="WordPress.NamingConventions.ValidHookName.UseUnderscores"/>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- PHP 7.4+: every file declares strict types. -->
+	<rule ref="Generic.PHP.RequireStrictTypes">
+		<exclude-pattern>*/index.php</exclude-pattern>
+		<exclude-pattern>/tools/*</exclude-pattern>
+	</rule>
+
+	<rule ref="Squiz.Commenting.FileComment">
+		<exclude-pattern>*/index.php</exclude-pattern>
+	</rule>
+
+	<!-- Included inside a method, so its variables are not global. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>/templates/*</exclude-pattern>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="change-wp-page-permalinks"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="cwpp"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
