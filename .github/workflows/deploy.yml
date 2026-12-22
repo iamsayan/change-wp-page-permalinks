@@ -1,0 +1,55 @@
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    name: New release
+    # Pre-releases (such as the dev-build test zip) never go to wordpress.org.
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    environment: wp.org plugin
+    permissions:
+      contents: write # upload the zip to the GitHub release
+
+    steps:
+    - name: Install Subversion
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y subversion
+
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    - name: Check the version
+      # The tag, the plugin header, CWPP_VERSION and the stable tag must agree.
+      env:
+        TAG: ${{ github.event.release.tag_name }}
+      run: |
+        version="${TAG#v}"
+        main=change-wp-page-permalinks.php
+        header=$(sed -nE 's/^ \* Version: *([^ ]+).*/\1/p' "$main")
+        constant=$(sed -nE "s/.*'CWPP_VERSION', '([^']+)'.*/\1/p" "$main")
+        stable=$(sed -nE 's/^Stable tag: *([^ ]+).*/\1/p' readme.txt)
+        echo "tag $version, header $header, constant $constant, stable tag $stable"
+        [ "$version" = "$header" ] && [ "$version" = "$constant" ] && [ "$version" = "$stable" ]
+
+    - name: WordPress Plugin Deploy
+      id: deploy
+      uses: 10up/action-wordpress-plugin-deploy@stable
+      with:
+        generate-zip: true
+      env:
+        SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+        SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        SLUG: change-wp-page-permalinks
+
+    - name: Upload release asset
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        TAG: ${{ github.event.release.tag_name }}
+        ZIP_PATH: ${{ steps.deploy.outputs.zip-path }}
+      # The asset is named after the file: change-wp-page-permalinks.zip (the SLUG above).
+      run: gh release upload "$TAG" "$ZIP_PATH" --clobber --repo "$GITHUB_REPOSITORY"

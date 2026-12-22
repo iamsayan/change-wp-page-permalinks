@@ -1,104 +1,134 @@
 === WP Page Permalink Extension ===
-Contributors: Infosatech
-Tags: permalink, custom permalink, page permalink, page extension, page url, page permalinks, page
-Requires at least: 4.0
-Tested up to: 5.3
-Stable tag: 1.5.4
-Requires PHP: 5.6
-Donate link: http://bit.ly/2I0Gj60
+Contributors: infosatech
+Tags: permalink, page permalink, page extension, html, page url
+Requires at least: 6.0
+Tested up to: 7.2
+Stable tag: 2.0.0
+Requires PHP: 7.4
+Donate link: https://www.paypal.me/iamsayan/
 License: GPLv3
-License URI: http://www.gnu.org/licenses/gpl.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-This plugin helps to change WordPress Page Permalinks structure, which is not customizable by default.
+Add .html, .htm, .php, .aspx or any other extension to the URLs of your WordPress pages, or set your own page permalink structure.
 
 == Description ==
 
-Converting an old HTML, PHP, or ASP site to WordPress? WP Page Extension will let you create pages inside of WordPress and give them an extension you want. It will help your site never lose any old backlinks and SEO. You can choose any page to have any extension. Choices are: .html, .htm, .php, .xml, .shtml and .asp. If you don't pick an extension then it will just default to no extension.
+WordPress lets you choose the URLs of your posts, but not of your pages. **WP Page Permalink Extension** adds that choice: `/about.html` instead of `/about/`.
 
-Unlike other similar plugins, this one allows you to choose the extension with no pre-determined options. And you can change it anytime. This is particularly handy if you manage multiple sites since you can use the same plugin on all of them.
+This helps most when you move an old HTML, PHP or ASP site to WordPress. Your new pages can keep the URLs of the old ones, so links, bookmarks and search results keep working.
 
-WordPress page permalink structure or extension is not customizable by default. This plugin helps to add anything like .html, .php as WordPress Page Extention and this plugin provides an easy way to change it once for all pages.
+📖 **[Read the full documentation](https://github.com/iamsayan/change-wp-page-permalinks/blob/master/docs/README.md)**
 
-#### What does this plugin do?
+= Features =
 
-This plugin helps to add anything like .html, .php, .aspx, .htm, .asp, .shtml as WordPress Page Extention on a WordPress site running 4.0 and beyond.
+* Add **any extension** to page URLs: `.html`, `.htm`, `.php`, `.asp`, `.aspx`, `.shtml` or your own.
+* Put pages in a **folder**, as in `/pages/about.html`.
+* See your **real URLs in a preview** before you save.
+* **Remove the trailing slash** from page URLs.
+* Give your **posts page** its own URL, such as `/news.html`, with an optional 301 redirect from the original one.
+* Child pages and media attachment pages keep working.
+* Works with themes and SEO plugins that get page URLs from WordPress, and on multisite.
 
-* Allows you to set custom page permalink structure and add an extension to pages.
-* Allows you to remove trailing slashes automatically from WordPress page permalink structure.
-* Allows you to set custom permalink structure for WordPress static posts page.
+The structure applies to all pages. Posts, categories and custom post types keep their URLs.
 
-#### Compatibility
+= Privacy =
 
-This plugin is tested with many popular SEO plugins like Yoast SEO, All In One SEO, SEOPress etc. and fully compatible with WordPress Version 4.0 and beyond and also compatible with any WordPress theme.
+The plugin does not collect data, set cookies or contact other servers.
 
-#### Support
-* Community support via the [support forums](https://wordpress.org/support/plugin/change-wp-page-permalinks) at wordpress.org.
+= Support and development =
+
+* Questions and bug reports: the [support forum](https://wordpress.org/support/plugin/change-wp-page-permalinks/).
+* Development happens [on GitHub](https://github.com/iamsayan/change-wp-page-permalinks). Pull requests are welcome.
 
 == Installation ==
 
-1. Visit 'Plugins > Add New'
-1. Search for 'WP Page Permalink Extension' and install it.
-1. Or you can upload the `change-wp-page-permalinks` folder to the `/wp-content/plugins/` directory manually.
-1. Activate WP Page Permalink Extension from your Plugins page.
-1. After activation go to 'Settings > WP Page Permalink'.
-1. Set your page extension and save changes.
+1. Go to **Plugins → Add New** and search for "WP Page Permalink Extension". Or upload the `change-wp-page-permalinks` folder to `/wp-content/plugins/`.
+2. Activate the plugin from the **Plugins** screen.
+3. Go to **Settings → WP Page Extension**.
+4. Choose an extension and click **Save Changes**.
 
-To re-use the default page permalinks, just deactivate the plugin through the 'Plugins' menu and resave your permalinks.
+Nothing changes on your site until you save a structure.
 
 == Frequently Asked Questions ==
 
-= How to set custom page extension? =
+= Where are the settings? =
 
-Go to 'Settings > WP Page Permalink' and enter your custom page permalink and hit 'save changes'.
+Under **Settings → WP Page Extension**.
 
-= Is there an admin interface for this plugin? =
+= A page shows "not found" after I changed the structure. =
 
-Yes. You can access this from 'Settings > WP Page Permalink'
+Clear your caching plugin's cache, then click **Save Changes** on the settings screen again. It always rebuilds the rewrite rules. More help is in the [troubleshooting guide](https://github.com/iamsayan/change-wp-page-permalinks/blob/master/docs/help/troubleshooting.md).
 
-= How to check this is working? =
+= Pages ending in .php are not found. =
 
-Open any page of your website and you can see the change.
+Your server looks for a real `.php` file and never asks WordPress. Ask your host to send requests for missing `.php` files to WordPress, or use `.html`.
+
+= What happens to links to my old page URLs? =
+
+WordPress often finds the new address, but does not promise it. If other sites link to your pages, add 301 redirects with a redirect plugin.
+
+= Can I use an extension on some pages only? =
+
+No. WordPress has one structure for all pages.
+
+= Can I add an extension to posts? =
+
+Yes, without this plugin: enter `/%postname%.html` as the custom structure under **Settings → Permalinks**.
+
+= How do I go back to the default URLs? =
+
+Choose **No extension** and save, or deactivate the plugin.
 
 == Screenshots ==
 
-1. This is the admin area of WP Page Permalink Extension.
-2. Page permalink structure after using this plugin.
+1. The settings screen with a preview of your URLs.
+2. A page with the new URL.
 
 == Changelog ==
+
+= 2.0.0 =
+Release Date: Unreleased
+
+**Security**
+
+* Security: Any logged-in user, also a subscriber, could make the site rebuild its rewrite rules (CVE-2025-14172). The AJAX action is gone; saving settings now checks a nonce and the user's permission.
+* Security: Settings are cleaned when they are saved and read, and escaped when they are shown. Before, a saved value could run scripts on the settings screen.
+* Security: Answering the review and donation notices now needs the permission to manage options.
+
+**New**
+
+* Added: A new settings screen that matches WordPress, with a live preview of your own page URLs and buttons for common extensions.
+* Added: Messages when a structure cannot be used, and when the custom posts page URL hides another page or post.
+* Added: The `cwpp/page_structure` and `cwpp/hide_notice` filters.
+* Added: [Documentation](https://github.com/iamsayan/change-wp-page-permalinks/blob/master/docs/README.md).
+
+**Improvements**
+
+* Improved: The plugin is rewritten from scratch. Your settings and URLs stay the same.
+* Improved: Uploading a file no longer rebuilds the rewrite rules, and the rules no longer hold one entry per media file. Sites with many files are faster.
+* Improved: The redirect to the custom posts page URL also covers its older posts pages and keeps parameters such as `utm_source`.
+* Improved: The review and donation notices show one at a time, only on the Dashboard, Plugins and settings screens.
+* Improved: Requires WordPress 6.0 and PHP 7.4. Tested with WordPress 7.2 and PHP 8.6.
+
+**Bug fixes**
+
+* Fixed: Page links were broken on sites with plain permalinks.
+* Fixed: The custom posts page URL redirected forever when it was the same as the original URL.
+* Fixed: The link to the custom posts page left out `index.php` on sites with `index.php` permalinks.
+* Fixed: Links to attachment pages were wrong when no custom structure was set, and a file could hide a post with the same slug.
+* Fixed: Settings that were not visible were lost on save.
+* Fixed: PHP warnings when the plugin had no saved settings.
 
 = 1.5.4 =
 
 * Compatibility with WordPress 5.3.
 * Fixed: Broken Links.
 
-= 1.5.3 =
-
-* Tweak: Now this plugin will automatically regenarate permalinks.
-* Tweak: Adopted the AJAX mechanism to save plugin settings.
-* Fixed: Some unclosed HTML tags.
-
-= 1.5.2 =
-
-* Tested uptp WordPress 5.1.
-* Fixed: Media URLs after changing page permalinks.
-
-= 1.5.1 =
-
-* Improved: Admin UI.
-* Fixed: an undefined index notice.
-
-= 1.5.0 =
-
-* Added: 301 Redirect if 'rewrite static posts page slug' is enabled.
-* Improved: Rewrite mechanism.
-* Fixed: an undefined index notice.
-* Compatible with WordPress 5.0.
-
 = Other Versions =
 
-* View the <a href="https://plugins.svn.wordpress.org/change-wp-page-permalinks/trunk/changelog.txt" target="_blank">Changelog</a> file.
+* See the `changelog.txt` file of the plugin for older versions.
 
 == Upgrade Notice ==
 
-= 1.4.7 =
-In this release, several bugs and some incorrectly translated strings have been fixed.
+= 2.0.0 =
+Security release: fixes CVE-2025-14172. Rewritten with a new settings screen; your settings and URLs are kept. Requires WordPress 6.0 and PHP 7.4.

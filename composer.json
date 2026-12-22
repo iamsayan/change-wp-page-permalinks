@@ -1,0 +1,49 @@
+{
+    "name": "iamsayan/change-wp-page-permalinks",
+    "description": "Add an extension such as .html, .htm, .php or .aspx to the URLs of WordPress pages, or set a custom page permalink structure.",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Sayan Datta",
+            "homepage": "https://www.sayandatta.co.in",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Cwpp\\": "inc/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "7.4"
+        }
+    },
+    "scripts": {
+        "tools": "composer install --working-dir=tools",
+        "lint": "tools/vendor/bin/phpcs",
+        "fix": "tools/phpcbf.sh",
+        "analyze": "tools/vendor/bin/phpstan analyse --memory-limit=1G",
+        "check": [
+            "@lint",
+            "@analyze",
+            "python3 .github/scripts/check-docs-links.py"
+        ],
+        "pot": "wp i18n make-pot . languages/change-wp-page-permalinks.pot --exclude=vendor,tools,docs",
+        "zip": "bash .github/scripts/build-zip.sh"
+    },
+    "scripts-descriptions": {
+        "tools": "Install phpcs, phpcbf, PHPStan and the WordPress coding standards into tools/vendor (not shipped).",
+        "lint": "Check the PHP files with phpcs.",
+        "fix": "Fix what phpcbf can.",
+        "analyze": "Find bugs with PHPStan.",
+        "check": "Run lint, analyze and the docs link checker.",
+        "pot": "Regenerate languages/change-wp-page-permalinks.pot (needs WP-CLI).",
+        "zip": "Build dist/change-wp-page-permalinks.zip."
+    }
+}
