@@ -1,6 +1,6 @@
 /**
  * Settings screen of WP Page Permalink Extension: the URL preview, the
- * structure buttons and saving without a page load.
+ * structure buttons, the URL test and saving without a page load.
  *
  * Without this script the form still saves through options.php.
  */
@@ -26,7 +26,13 @@
 	const button = document.getElementById( 'cwpp-save' );
 	const siteSlash = preview.dataset.siteSlash === '1';
 
+	const test = document.querySelector( '.cwpp-test' );
+	const testButton = test && test.querySelector( '.cwpp-test__button' );
+	const testHint = test && test.querySelector( '.cwpp-test__hint' );
+
 	let saved = '';
+	let testUrls = config.test.urls;
+	let testRun = 0;
 
 	/**
 	 * Whether a switch exists on this screen and is on.
@@ -40,7 +46,31 @@
 	};
 
 	// The same cleaning as Settings::clean_path() in PHP.
-	const cleanPath = ( path ) => path.trim().replace( /\s+/g, '-' ).replace( /[^\p{L}\p{M}\p{N}\-_.~/]+/gu, '' );
+	const cleanPath = ( path ) => decode( path ).replace( /<[^>]*>/g, '' ).trim().replace( /\s+/g, '-' ).replace( /[^\p{L}\p{M}\p{N}\-_.~/]+/gu, '' );
+
+	const decode = ( text ) => {
+		try {
+			return decodeURIComponent( text );
+		} catch ( error ) {
+			return text;
+		}
+	};
+
+	/**
+	 * Show the structures that are redirected.
+	 *
+	 * @param {string[]} structures Old structures.
+	 */
+	const showOldUrls = ( structures ) => {
+		const list = document.querySelector( '.cwpp-old__list' );
+		list.textContent = '';
+		list.parentElement.hidden = ! structures.length;
+		structures.forEach( ( old ) => {
+			const code = document.createElement( 'code' );
+			code.textContent = old;
+			list.append( code, ' ' );
+		} );
+	};
 
 	/**
 	 * Clean a structure like Settings::clean_structure() in PHP.
@@ -62,7 +92,10 @@
 			return null;
 		}
 
-		return ( cleanPath( parts[ 0 ] ) + PAGE_TAG + cleanPath( parts[ 1 ] ) )
+		// WordPress adds "index.php/" itself.
+		const before = cleanPath( parts[ 0 ] ).replace( /^\/*index\.php\//, '' );
+
+		return ( before + PAGE_TAG + cleanPath( parts[ 1 ] ) )
 			.replace( /(^|\/)\.+(?=\/)/g, '$1' )
 			.replace( /\/+/g, '/' )
 			.replace( /^\/|\/$/g, '' );
@@ -158,13 +191,118 @@
 		}
 	};
 
+	/**
+	 * Show or clear the test result of a row in the preview.
+	 *
+	 * @param {string} key     Row: "page", "child" or "posts".
+	 * @param {string} state   "testing", "ok", "error", "unsure" or empty.
+	 * @param {string} label   Badge text.
+	 * @param {string} message What to do, when there is a problem.
+	 */
+	const showResult = ( key, state = '', label = '', message = '' ) => {
+		const result = preview.querySelector( '[data-row="' + key + '"] .cwpp-urls__result' );
+		result.textContent = '';
+
+		if ( state ) {
+			const badge = document.createElement( 'span' );
+			badge.className = 'cwpp-badge is-' + state;
+			badge.textContent = label;
+			result.append( badge );
+		}
+		if ( message ) {
+			const text = document.createElement( 'p' );
+			text.textContent = message;
+			result.append( text );
+		}
+		result.classList.toggle( 'has-message', Boolean( message ) );
+	};
+
+	/**
+	 * Allow testing and opening only saved URLs.
+	 */
+	const updateTest = () => {
+		if ( ! test ) {
+			return;
+		}
+
+		const dirty = snapshot() !== saved;
+		testButton.disabled = dirty;
+		testHint.hidden = ! dirty;
+
+		Object.entries( testUrls ).forEach( ( [ key, page ] ) => {
+			const link = preview.querySelector( '[data-row="' + key + '"] .cwpp-urls__open' );
+			link.href = page.url;
+			link.hidden = dirty;
+			if ( dirty ) {
+				showResult( key );
+			}
+		} );
+
+		if ( dirty ) {
+			testRun++;
+		}
+	};
+
+	/**
+	 * Open a URL of this site and find out who answered.
+	 *
+	 * @param {{id: number, url: string}} page Page.
+	 * @return {Promise<Array>} State, badge text and message, see showResult().
+	 */
+	const testUrl = async ( page ) => {
+		const url = new URL( page.url );
+		// A new value each time, so no cache answers.
+		url.searchParams.set( config.test.parameter, Date.now() );
+
+		let response;
+		try {
+			response = await fetch( url, { cache: 'no-store', credentials: 'same-origin' } );
+		} catch ( error ) {
+			return [ 'unsure', config.i18n.unsure, config.i18n.unreachable ];
+		}
+
+		const id = response.headers.get( config.test.header );
+		if ( id !== null ) {
+			if ( Number( id ) === page.id ) {
+				return [ 'ok', config.i18n.works ];
+			}
+			return [ 'error', config.i18n.problem, response.status === 404 ? config.i18n.notFound : config.i18n.wrongPage ];
+		}
+		if ( response.status === 404 ) {
+			return [ 'error', config.i18n.problem, config.i18n.serverError ];
+		}
+		if ( ! response.ok ) {
+			return [ 'error', config.i18n.problem, config.i18n.status.replace( '%s', response.status ) ];
+		}
+		return [ 'unsure', config.i18n.unsure, config.i18n.unknown ];
+	};
+
+	const runTest = async () => {
+		if ( ! test ) {
+			return;
+		}
+
+		const run = ++testRun;
+
+		await Promise.all( Object.entries( testUrls ).map( async ( [ key, page ] ) => {
+			showResult( key, 'testing', config.i18n.testing );
+			const result = await testUrl( page );
+			// A newer run or an edit made this answer old.
+			if ( run === testRun ) {
+				showResult( key, ...result );
+			}
+		} ) );
+	};
+
 	const onChange = () => {
 		updatePreview();
 		setStatus( snapshot() === saved ? '' : config.i18n.unsaved );
+		updateTest();
 	};
 
 	const save = async () => {
 		const body = new FormData( form );
+		const sent = snapshot();
 		body.set( 'action', config.action );
 
 		button.disabled = true;
@@ -178,6 +316,16 @@
 				throw new Error( ( result.data && result.data.message ) || config.i18n.failed );
 			}
 
+			showOldUrls( result.data.oldUrls );
+			testUrls = result.data.testUrls;
+
+			// Edited while saving: keep the edits, they are not saved yet.
+			if ( snapshot() !== sent ) {
+				saved = sent;
+				onChange();
+				return;
+			}
+
 			// Show what was really saved.
 			structure.value = result.data.structure;
 			if ( slug ) {
@@ -186,6 +334,8 @@
 			}
 			updatePreview();
 			saved = snapshot();
+			updateTest();
+			runTest();
 
 			if ( result.data.notices.length ) {
 				setStatus( config.i18n.partly, 'error', result.data.notices );
@@ -200,6 +350,12 @@
 			button.disabled = false;
 		}
 	};
+
+	const hint = document.querySelector( '.cwpp-savebar__hint' );
+	if ( /Mac|iPhone|iPad/.test( window.navigator.platform ) ) {
+		hint.textContent = hint.textContent.replace( 'Ctrl+S', '⌘S' );
+	}
+	hint.hidden = false;
 
 	presets.hidden = false;
 	presets.addEventListener( 'click', ( event ) => {
@@ -219,12 +375,43 @@
 		}
 	} );
 
+	// Ctrl+S, or ⌘S on a Mac. Layouts without Latin letters, such as Bangla,
+	// give another key, so use the place of the S key there.
+	document.addEventListener( 'keydown', ( event ) => {
+		const key = event.key || '';
+		const isS = key.toLowerCase() === 's' || ( event.code === 'KeyS' && ! /^[a-z]$/i.test( key ) );
+		if ( ! isS || ! ( event.ctrlKey || event.metaKey ) || event.altKey || event.shiftKey ) {
+			return;
+		}
+
+		event.preventDefault();
+		if ( ! event.repeat ) {
+			// Does nothing while a save is running: the button is disabled.
+			button.click();
+		}
+	} );
+
 	window.addEventListener( 'beforeunload', ( event ) => {
 		if ( snapshot() !== saved ) {
 			event.preventDefault();
 		}
 	} );
 
+	// The donation link follows the amount. Browsers may restore an earlier choice.
+	const amount = document.getElementById( 'cwpp-coffee-amount' );
+	const coffee = document.querySelector( '.cwpp-coffee__button' );
+	const updateCoffee = () => {
+		coffee.href = coffee.dataset.link + amount.value;
+	};
+	amount.addEventListener( 'change', updateCoffee );
+	updateCoffee();
+
 	updatePreview();
 	saved = snapshot();
+
+	if ( test ) {
+		test.hidden = false;
+		updateTest();
+		testButton.addEventListener( 'click', runTest );
+	}
 }() );

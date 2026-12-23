@@ -22,8 +22,8 @@ Structure** and enter, for example, `/%postname%.html`.
 <details>
 <summary>What happens to links to my old page URLs?</summary>
 
-WordPress often finds the new address, but does not promise it. Add 301
-redirects with a redirect plugin if other sites link to your pages. See
+They go to the new ones with a 301 redirect, unless you turned off **Redirect
+Old URLs**. See
 [Old URLs](../features/page-urls.md#old-urls).
 
 </details>

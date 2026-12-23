@@ -21,6 +21,9 @@ inc/
     TrailingSlash.php          user_trailingslashit filter
     PostsPage.php              Custom posts page slug: rules, permalink, redirect
     Attachments.php            Attachment page links and requests
+    OldUrls.php                Remembers replaced structures; 301 from their URLs on a 404
+    Redirect.php               The 301 itself, keeps query parameters
+    UrlTest.php                Header with the page ID for the URL test in admin.js
     RuleFlusher.php            Drops the stored rules when an option they depend on changes
   Admin/
     SettingsPage.php           Menu, assets, AJAX save, data for the template
@@ -55,13 +58,16 @@ There is no PHPStan baseline: fix errors, do not ignore them. There is no automa
 - **`get_page_by_path()` can return an attachment for any post type.** Check `post_type` of the result.
 - **`index.php/` permalinks:** WordPress compares the start of a rule with `index.php/` as plain text, so do not escape `$wp_rewrite->root` or add `^`.
 - **The preview** in `admin.js` repeats `Settings::clean_structure()`. Change both together.
+- **`cwpp_redirect_old_urls` is on when it is not set.** Off is saved as `"0"`, sent by a hidden input before the checkbox.
+- **After a save, `$wp_rewrite` still has the old structure.** Call `SettingsPage::use_saved_structure()` before you build permalinks in the same request.
+- **`wp_safe_redirect()` goes to wp-admin when the domain is not allowed**, for example when a plugin points a page to another site. Use `Redirect::to()`, which does nothing then.
 - **Hidden settings:** a setting without a field on this site is sent as a hidden input (`Fields::keep()`), so saving does not lose it.
 
 ## Rules
 
 - **Security first.** Every AJAX or form handler needs a nonce **and** `current_user_can()`. The plugin was closed on wordpress.org because one handler had neither (CVE-2025-14172). Never add a public way to flush the rules.
 - **Escape at output**, also values that were cleaned on save. In JavaScript use `textContent`, never `innerHTML`.
-- **Never rename option keys.** They are the ones from 1.x.
+- **Never rename option keys.** Those in `cwpp_cus_extension` are from 1.x.
 - **Hook callbacks** take untyped parameters with defaults after the first one: other plugins run core hooks with fewer or odd arguments, and the files use strict types.
 - **Translations:** every user-facing string uses the text domain, with a `translators:` comment for placeholders.
 - **No shortened links, tracking or remote requests** (wordpress.org guidelines).

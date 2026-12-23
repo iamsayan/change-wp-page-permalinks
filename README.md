@@ -30,6 +30,8 @@ the old URLs, so links, bookmarks and search results keep working.
   `.shtml` or your own.
 - **Folders**, as in `/pages/about.html`.
 - A **live preview** with your site's own URLs.
+- **301 redirects** from old page URLs when you change the structure.
+- A **URL test** that tells you if your server blocks an extension.
 - **Remove the trailing slash** from page URLs.
 - A **custom URL for the posts page**, such as `/news.html`, with an optional
   301 redirect.

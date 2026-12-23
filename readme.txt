@@ -3,7 +3,7 @@ Contributors: infosatech
 Tags: permalink, page permalink, page extension, html, page url
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires PHP: 7.4
 Donate link: https://www.paypal.me/iamsayan/
 License: GPLv3
@@ -25,6 +25,8 @@ This helps most when you move an old HTML, PHP or ASP site to WordPress. Your ne
 * Put pages in a **folder**, as in `/pages/about.html`.
 * See your **real URLs in a preview** before you save.
 * **Remove the trailing slash** from page URLs.
+* **Redirect old page URLs** to the new ones (301) when you change the structure.
+* **Test your URLs** with one click, and see if your server blocks an extension.
 * Give your **posts page** its own URL, such as `/news.html`, with an optional 301 redirect from the original one.
 * Child pages and media attachment pages keep working.
 * Works with themes and SEO plugins that get page URLs from WordPress, and on multisite.
@@ -61,11 +63,11 @@ Clear your caching plugin's cache, then click **Save Changes** on the settings s
 
 = Pages ending in .php are not found. =
 
-Your server looks for a real `.php` file and never asks WordPress. Ask your host to send requests for missing `.php` files to WordPress, or use `.html`.
+**Test URLs** on the settings screen tells you if your server answers without asking WordPress. If so, ask your host to send requests for missing `.php` files to WordPress, or use `.html`.
 
 = What happens to links to my old page URLs? =
 
-WordPress often finds the new address, but does not promise it. If other sites link to your pages, add 301 redirects with a redirect plugin.
+They go to the new ones with a 301 redirect. This works for the WordPress default and for every structure you replaced since version 2.0.1. You can turn it off with **Redirect Old URLs**.
 
 = Can I use an extension on some pages only? =
 
@@ -86,8 +88,30 @@ Choose **No extension** and save, or deactivate the plugin.
 
 == Changelog ==
 
+= 2.0.1 =
+Release Date: December 23, 2026
+
+**New**
+
+* Added: Old page URLs redirect to the new ones (301) when you change the structure. This is on by default; turn it off with **Redirect Old URLs**.
+* Added: **Test URLs** on the settings screen opens your saved URLs and tells you if they work, or if your server never asked WordPress. It also runs after each save.
+* Added: Save the settings with Ctrl+S, or ⌘S on a Mac.
+
+**Improvements**
+
+* Improved: The donation box on the settings screen lets you choose an amount.
+
+**Bug fixes**
+
+* Fixed: No warning was shown for a posts page URL that hides another page when you changed the page structure in the same save, when the slug had non-Latin letters, or on sites with `index.php` permalinks.
+* Fixed: Changes made on the settings screen while a save was running were shown as saved, but were not.
+* Fixed: Firefox could show unsaved values as saved after a page reload.
+* Fixed: A media file attached to nothing could hide a page with the same URL.
+* Fixed: The redirect to the custom posts page URL sent visitors to wp-admin when another plugin pointed that page to another domain.
+* Fixed: The URL preview was wrong for a structure with encoded characters or `index.php/`.
+
 = 2.0.0 =
-Release Date: Unreleased
+Release Date: December 22, 2026
 
 **Security**
 
@@ -129,6 +153,9 @@ Release Date: Unreleased
 * See the `changelog.txt` file of the plugin for older versions.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Old page URLs now redirect to the new ones when you change the structure. Turn this off with Redirect Old URLs.
 
 = 2.0.0 =
 Security release: fixes CVE-2025-14172. Rewritten with a new settings screen; your settings and URLs are kept. Requires WordPress 6.0 and PHP 7.4.

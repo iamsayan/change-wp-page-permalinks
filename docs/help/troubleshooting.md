@@ -15,7 +15,8 @@
 
 ## .php pages are not found
 
-You see "File not found", "No input file specified" or a plain 404 page that
+**Test URLs** says that your server answered "not found" without asking
+WordPress. Or you see "File not found", "No input file specified" or a plain 404 page that
 does not look like your site. The server looked for a real `.php` file and
 never asked WordPress.
 
@@ -32,6 +33,13 @@ location ~ \.php$ {
 
 If that is not possible, use `.html` instead. The same can happen with `.asp`,
 `.aspx` and `.shtml` on servers that handle those files themselves.
+
+## An old URL does not redirect
+
+1. Check that **Redirect Old URLs** is on and that the old structure is in the
+   list below it. Structures you replaced before version 2.0.1 are not known.
+2. Check that the page is published and its slug is the same as before.
+3. Clear all caches: some also store "not found" pages.
 
 ## The settings have no effect
 

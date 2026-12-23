@@ -1,7 +1,7 @@
 # Writing guide for the WP Page Permalink Extension docs
 
 Read this before you write or edit a page in `docs/`. The docs describe
-WP Page Permalink Extension **2.0.0**. They are plain GitHub Markdown; there
+WP Page Permalink Extension **2.0.1**. They are plain GitHub Markdown; there
 is no build step.
 
 ## Accuracy
