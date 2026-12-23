@@ -32,6 +32,7 @@ inc/
     PluginLinks.php            Links on the Plugins screen
 templates/admin.php            Settings screen markup
 assets/                        admin.css and admin.js, hand-written, shipped as they are (no build)
+.wordpress-org/                Banners, icons and screenshots for wordpress.org; not shipped
 docs/                          User docs, also a Docsify site; not shipped
 vendor/                        Committed Composer autoloader (no packages)
 tools/                         phpcs, phpcbf, PHPStan; tools/vendor is git-ignored; not shipped
@@ -95,4 +96,10 @@ Follow `docs/WRITING.md` for the docs. Preview the docs site with `python3 -m ht
 2. Set `Tested up to` in `readme.txt` and the release date in the changelogs. Run `composer pot`.
 3. Publish a GitHub release whose tag is the version. `deploy.yml` stops if the tag, header, constant and stable tag differ, then deploys to wordpress.org. It needs the `SVN_USERNAME` and `SVN_PASSWORD` secrets in the `wp.org plugin` environment.
 
-Do not add a partial `.wordpress-org/` folder: the deploy action makes the SVN `assets/` folder identical to it, so missing banners and icons would be deleted.
+## Images on wordpress.org
+
+`.wordpress-org/` holds the banners, icons and screenshots. The SVN `assets/` folder is made identical to it, so **a file removed here is deleted on wordpress.org**. Keep the captions under `== Screenshots ==` in `readme.txt` in the same order.
+
+`.github/workflows/assets.yml` publishes the images and `readme.txt` without a release when an image changes on `master`, or by hand. It stops when other shipped files differ from the released version.
+
+Take screenshots at 1280×900, 2x, on a demo site without real data.

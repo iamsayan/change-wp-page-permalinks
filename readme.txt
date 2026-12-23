@@ -83,8 +83,9 @@ Choose **No extension** and save, or deactivate the plugin.
 
 == Screenshots ==
 
-1. The settings screen with a preview of your URLs.
-2. A page with the new URL.
+1. Choose an extension, see your URLs and test them.
+2. The URL test tells you when your server blocks an extension.
+3. Redirect old URLs, and give your posts page its own URL.
 
 == Changelog ==
 
