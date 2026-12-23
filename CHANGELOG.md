@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 2.0.2
+Release Date: Unreleased
+
+**Improvements**
+
+* Improved: The sidebar of the settings screen stays in view while you scroll.
+* Improved: New buttons in the sidebar to rate the plugin or share it on X and Facebook.
+* Improved: The settings screen is a little wider on large screens.
+
 ## 2.0.1
 Release Date: December 23, 2026
 

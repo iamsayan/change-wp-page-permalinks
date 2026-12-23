@@ -119,8 +119,8 @@
 /* Layout. */
 
 .cwpp-wrap {
-	max-width: 1160px;
-	margin: 24px 20px 0 var(--cwpp-pad);
+	max-width: 1240px;
+	margin: 24px 20px 0;
 }
 
 .cwpp-wrap > .wp-header-end {
@@ -138,7 +138,7 @@
 
 .cwpp-layout {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 260px;
+	grid-template-columns: minmax(0, 1fr) 280px;
 	gap: var(--cwpp-pad);
 	align-items: start;
 }
@@ -325,7 +325,7 @@
 
 .cwpp-field {
 	display: grid;
-	grid-template-columns: 190px minmax(0, 1fr);
+	grid-template-columns: 220px minmax(0, 1fr);
 	gap: 8px 24px;
 	margin: 0 var(--cwpp-pad);
 	padding: 20px 0;
@@ -598,7 +598,13 @@
 	color: var(--cwpp-muted);
 }
 
-/* Sidebar. */
+/* Sidebar: stays in view while the settings scroll. The script lowers --cwpp-sidebar-top
+   when the sidebar is taller than the window, so its end can be reached. */
+
+.cwpp-sidebar {
+	position: sticky;
+	top: var(--cwpp-sidebar-top, 56px);
+}
 
 .cwpp-card {
 	padding: 16px 20px;
@@ -623,11 +629,68 @@
 	text-decoration: none;
 }
 
-.cwpp-card .cwpp-card__actions {
+/* Spread the word: a text button and square icon buttons. */
+
+.cwpp-share {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
+	gap: 6px;
 	margin-top: 12px;
+}
+
+.cwpp-share .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-height: 30px;
+	margin: 0;
+	padding: 0 10px;
+	line-height: 1;
+}
+
+.cwpp-share .cwpp-share__icon.button {
+	width: 30px;
+	padding: 0;
+	color: var(--cwpp-muted);
+	border-color: var(--cwpp-line);
+}
+
+.cwpp-share .cwpp-share__icon.button:hover,
+.cwpp-share .cwpp-share__icon.button:focus {
+	color: var(--cwpp-accent);
+	border-color: var(--cwpp-accent);
+}
+
+/* WordPress gives icons in buttons a taller line height, which drops the star
+   below the text. */
+.cwpp-share .button .dashicons,
+.cwpp-share .button .dashicons::before {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 16px;
+	vertical-align: 0;
+	color: #dba617;
+}
+
+.cwpp-admin .cwpp-credits {
+	margin: 0 0 20px;
+	font-size: 12px;
+	color: var(--cwpp-subtle);
+}
+
+.cwpp-credits a {
+	color: inherit;
+}
+
+.cwpp-credits a:hover {
+	color: var(--cwpp-accent);
+}
+
+.cwpp-credits__heart {
+	color: var(--cwpp-danger);
 }
 
 .cwpp-coffee {
@@ -663,6 +726,7 @@
 	}
 
 	.cwpp-sidebar {
+		position: static;
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 		gap: 0 20px;
