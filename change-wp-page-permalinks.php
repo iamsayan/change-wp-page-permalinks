@@ -3,7 +3,7 @@
  * Plugin Name:       WP Page Permalink Extension
  * Plugin URI:        https://wordpress.org/plugins/change-wp-page-permalinks/
  * Description:       Add an extension such as .html, .htm, .php or .aspx to the URLs of your WordPress pages, or set your own page permalink structure.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Sayan Datta
@@ -33,7 +33,7 @@ declare( strict_types=1 );
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CWPP_VERSION', '2.0.0' );
+define( 'CWPP_VERSION', '2.0.1' );
 define( 'CWPP_FILE', __FILE__ );
 define( 'CWPP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CWPP_URL', plugin_dir_url( __FILE__ ) );

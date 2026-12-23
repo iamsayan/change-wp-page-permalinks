@@ -49,9 +49,10 @@ visitor to the new one with a **301 redirect**. Parameters such as
 `?utm_source=` are kept.
 
 - It works for the WordPress default and for the last 10 structures you
-  replaced since version 2.1.0. The settings screen lists them.
+  replaced since version 2.0.1. The settings screen lists them.
 - It only acts when WordPress finds nothing at the old URL, so a new page or
   post there is never hidden.
+- It does not remember an earlier **Custom Slug** of your posts page.
 - It needs the plugin to be active, and your server must send the old URL to
   WordPress.
 - It does not know URLs from a site you had before WordPress, unless they fit

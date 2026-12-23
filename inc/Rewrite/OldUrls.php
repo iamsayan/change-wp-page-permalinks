@@ -120,7 +120,8 @@ final class OldUrls implements Service {
 	private function find( string $request, string $structure ): string {
 		global $wp_rewrite;
 
-		$paged   = '(?:/' . preg_quote( $wp_rewrite->pagination_base, '#' ) . '/([0-9]+))?';
+		// Page 2 of the posts page, of a page split into parts, and of comments.
+		$paged   = '(?:/((?:(?:' . preg_quote( $wp_rewrite->pagination_base, '#' ) . '/)|(?:' . preg_quote( $wp_rewrite->comments_pagination_base, '#' ) . '-))?[0-9]+))?';
 		$pattern = '#^' . str_replace( preg_quote( Settings::PAGE_TAG, '#' ), '(.+?)', preg_quote( $structure, '#' ) ) . $paged . '$#u';
 		if ( ! preg_match( $pattern, $request, $matches ) ) {
 			return '';
@@ -134,12 +135,13 @@ final class OldUrls implements Service {
 
 		$target = (string) get_permalink( $page );
 
-		// Only the posts page has a page 2.
 		if ( ! empty( $matches[2] ) ) {
-			if ( PostsPage::id() !== $page->ID ) {
+			// Only the posts page has "/page/2".
+			$is_posts_part = 0 === strpos( $matches[2], $wp_rewrite->pagination_base . '/' );
+			if ( ( PostsPage::id() === $page->ID ) !== $is_posts_part ) {
 				return '';
 			}
-			$target = user_trailingslashit( trailingslashit( $target ) . $wp_rewrite->pagination_base . '/' . $matches[2], 'paged' );
+			$target = user_trailingslashit( trailingslashit( $target ) . $matches[2], $is_posts_part ? 'paged' : 'single_paged' );
 		}
 
 		// The page itself is not found: redirecting would never end.

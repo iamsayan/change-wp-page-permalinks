@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T03:29:33+00:00\n"
-"Project-Id-Version: WP Page Permalink Extension 2.0.0\n"
+"POT-Creation-Date: 2026-12-23T03:34:34+00:00\n"
+"Project-Id-Version: WP Page Permalink Extension 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/change-wp-page-permalinks\n"
 "X-Domain: change-wp-page-permalinks\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -164,7 +164,7 @@ msgid "Sorry, you are not allowed to change these settings."
 msgstr ""
 
 #. translators: %s: title of a page or post.
-#: inc/Admin/SettingsPage.php:213
+#: inc/Admin/SettingsPage.php:229
 #, php-format
 msgid "\"%s\" has the same URL as your posts page, so visitors can no longer open it. Choose another slug."
 msgstr ""
@@ -255,7 +255,7 @@ msgid "%1$s is the page name. You can add folders too, as in %2$s. Leave the fie
 msgstr ""
 
 #: templates/admin.php:125
-msgid "Some servers look for a real file when a URL ends in .php. Open a page after you save; if it is not found, ask your host to send .php requests for missing files to WordPress."
+msgid "Some servers look for a real file when a URL ends in .php. Look at the URL test after you save: it tells you if yours does."
 msgstr ""
 
 #: templates/admin.php:131
@@ -360,7 +360,7 @@ msgid "What happens to links to my old page URLs?"
 msgstr ""
 
 #: templates/admin.php:259
-msgid "With Redirect Old URLs on, they go to the new ones. This works for every structure your pages had since version 2.1.0, and for the WordPress default."
+msgid "With Redirect Old URLs on, they go to the new ones. This works for every structure your pages had since version 2.0.1, and for the WordPress default."
 msgstr ""
 
 #: templates/admin.php:262

@@ -169,6 +169,10 @@ final class SettingsPage implements Service {
 		// Also when nothing changed, so saving again repairs broken rules.
 		RuleFlusher::flush();
 
+		// WP_Rewrite still has the structure of the start of the request, and the
+		// answer below holds permalinks.
+		$this->use_saved_structure();
+
 		$notices = array_column( get_settings_errors( Settings::OPTION ), 'message' );
 		$warning = $this->slug_conflict();
 		if ( '' !== $warning ) {
@@ -192,9 +196,21 @@ final class SettingsPage implements Service {
 	}
 
 	/**
+	 * Give WP_Rewrite the structure that was just saved.
+	 */
+	private function use_saved_structure(): void {
+		global $wp_rewrite;
+
+		$structure                  = $this->settings->page_structure();
+		$wp_rewrite->page_structure = $wp_rewrite->root . ( '' === $structure ? Settings::PAGE_TAG : $structure );
+	}
+
+	/**
 	 * Warn when the custom posts page URL hides another page or post.
 	 */
 	private function slug_conflict(): string {
+		global $wp_rewrite;
+
 		$slug = $this->settings->posts_slug();
 		if ( '' === $slug || ! $this->settings->is_on( Settings::POSTS_CUSTOM_SLUG ) ) {
 			return '';
@@ -207,7 +223,7 @@ final class SettingsPage implements Service {
 					continue;
 				}
 
-				if ( untrailingslashit( (string) get_permalink( $post ) ) === home_url( '/' . $slug ) ) {
+				if ( rawurldecode( untrailingslashit( (string) get_permalink( $post ) ) ) === rawurldecode( home_url( '/' . $wp_rewrite->root . $slug ) ) ) {
 					return sprintf(
 						/* translators: %s: title of a page or post. */
 						__( '"%s" has the same URL as your posts page, so visitors can no longer open it. Choose another slug.', 'change-wp-page-permalinks' ),
@@ -290,10 +306,6 @@ final class SettingsPage implements Service {
 		if ( ! $wp_rewrite->using_permalinks() ) {
 			return [];
 		}
-
-		// After saving, WP_Rewrite still has the structure of the start of the request.
-		$structure                  = $this->settings->page_structure();
-		$wp_rewrite->page_structure = $wp_rewrite->root . ( '' === $structure ? Settings::PAGE_TAG : $structure );
 
 		$pages = [
 			'page'  => $this->find_page( false ),

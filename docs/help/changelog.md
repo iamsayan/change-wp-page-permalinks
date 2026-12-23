@@ -7,9 +7,9 @@
 The full history is in
 [`CHANGELOG.md`](https://github.com/iamsayan/change-wp-page-permalinks/blob/master/CHANGELOG.md).
 
-## 2.1.0
+## 2.0.1
 
-Not released yet.
+Released on December 23, 2026.
 
 ### New
 
@@ -17,9 +17,22 @@ Not released yet.
 - [**Test URLs**](../settings/settings-screen.md#test-urls) on the settings screen opens your saved URLs and tells you if they work, or if your server never asked WordPress. It also runs after each save.
 - Save the settings with **Ctrl+S**, or **⌘S** on a Mac.
 
+### Improvements
+
+- The donation box on the settings screen lets you choose an amount.
+
+### Bug fixes
+
+- No warning was shown for a posts page URL that hides another page when you changed the page structure in the same save, when the slug had non-Latin letters, or on sites with `index.php` permalinks.
+- Changes made on the settings screen while a save was running were shown as saved, but were not.
+- Firefox could show unsaved values as saved after a page reload.
+- A media file attached to nothing could hide a page with the same URL.
+- The redirect to the custom posts page URL sent visitors to wp-admin when another plugin pointed that page to another domain.
+- The URL preview was wrong for a structure with encoded characters or `index.php/`.
+
 ## 2.0.0
 
-Not released yet.
+Released on December 22, 2026.
 
 ### Security
 

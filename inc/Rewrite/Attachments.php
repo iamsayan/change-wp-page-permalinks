@@ -109,8 +109,12 @@ final class Attachments implements Service {
 			return $query_vars;
 		}
 
-		// A post or category with the same slug comes first.
+		// A page, post or category at this URL comes first.
 		// get_page_by_path() can return an attachment for any post type.
+		$page = empty( $query_vars['pagename'] ) ? null : get_page_by_path( $query_vars['pagename'] );
+		if ( $page instanceof WP_Post && 'page' === $page->post_type ) {
+			return $query_vars;
+		}
 		$post = empty( $query_vars['name'] ) ? null : get_page_by_path( $slug, OBJECT, 'post' );
 		if ( $post instanceof WP_Post && 'post' === $post->post_type ) {
 			return $query_vars;

@@ -89,7 +89,7 @@ if ( $has_posts_page ) {
 					<noscript><p><?php esc_html_e( 'Turn on JavaScript to see a preview of your URLs.', 'change-wp-page-permalinks' ); ?></p></noscript>
 				</section>
 
-				<form id="cwpp-form" method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
+				<form id="cwpp-form" method="post" autocomplete="off" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
 					<?php settings_fields( $view['group'] ); ?>
 
 					<section class="cwpp-section">
@@ -122,7 +122,7 @@ if ( $has_posts_page ) {
 									);
 									?>
 								</p>
-								<p id="cwpp-php-note" class="cwpp-note" hidden><?php esc_html_e( 'Some servers look for a real file when a URL ends in .php. Open a page after you save; if it is not found, ask your host to send .php requests for missing files to WordPress.', 'change-wp-page-permalinks' ); ?></p>
+								<p id="cwpp-php-note" class="cwpp-note" hidden><?php esc_html_e( 'Some servers look for a real file when a URL ends in .php. Look at the URL test after you save: it tells you if yours does.', 'change-wp-page-permalinks' ); ?></p>
 							</div>
 						</div>
 
@@ -256,7 +256,7 @@ if ( $has_posts_page ) {
 						</details>
 						<details>
 							<summary><?php esc_html_e( 'What happens to links to my old page URLs?', 'change-wp-page-permalinks' ); ?></summary>
-							<p><?php esc_html_e( 'With Redirect Old URLs on, they go to the new ones. This works for every structure your pages had since version 2.1.0, and for the WordPress default.', 'change-wp-page-permalinks' ); ?></p>
+							<p><?php esc_html_e( 'With Redirect Old URLs on, they go to the new ones. This works for every structure your pages had since version 2.0.1, and for the WordPress default.', 'change-wp-page-permalinks' ); ?></p>
 						</details>
 						<details>
 							<summary><?php esc_html_e( 'Can I use an extension on some pages only?', 'change-wp-page-permalinks' ); ?></summary>

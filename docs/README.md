@@ -4,7 +4,7 @@ WP Page Permalink Extension changes the URLs of your WordPress pages. It can
 add an extension such as `.html`, put pages in a folder, and give your posts
 page its own URL.
 
-These docs describe version **2.0.0**. Start with
+These docs describe version **2.0.1**. Start with
 [Introduction](getting-started/introduction.md) if you are new to the plugin,
 or jump to a topic below.
 

@@ -59,7 +59,8 @@ There is no PHPStan baseline: fix errors, do not ignore them. There is no automa
 - **`index.php/` permalinks:** WordPress compares the start of a rule with `index.php/` as plain text, so do not escape `$wp_rewrite->root` or add `^`.
 - **The preview** in `admin.js` repeats `Settings::clean_structure()`. Change both together.
 - **`cwpp_redirect_old_urls` is on when it is not set.** Off is saved as `"0"`, sent by a hidden input before the checkbox.
-- **After a save, `$wp_rewrite` still has the old structure.** `SettingsPage::test_urls()` sets it again before it builds permalinks.
+- **After a save, `$wp_rewrite` still has the old structure.** Call `SettingsPage::use_saved_structure()` before you build permalinks in the same request.
+- **`wp_safe_redirect()` goes to wp-admin when the domain is not allowed**, for example when a plugin points a page to another site. Use `Redirect::to()`, which does nothing then.
 - **Hidden settings:** a setting without a field on this site is sent as a hidden input (`Fields::keep()`), so saving does not lose it.
 
 ## Rules

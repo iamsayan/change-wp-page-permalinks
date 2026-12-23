@@ -46,7 +46,15 @@
 	};
 
 	// The same cleaning as Settings::clean_path() in PHP.
-	const cleanPath = ( path ) => path.trim().replace( /\s+/g, '-' ).replace( /[^\p{L}\p{M}\p{N}\-_.~/]+/gu, '' );
+	const cleanPath = ( path ) => decode( path ).replace( /<[^>]*>/g, '' ).trim().replace( /\s+/g, '-' ).replace( /[^\p{L}\p{M}\p{N}\-_.~/]+/gu, '' );
+
+	const decode = ( text ) => {
+		try {
+			return decodeURIComponent( text );
+		} catch ( error ) {
+			return text;
+		}
+	};
 
 	/**
 	 * Show the structures that are redirected.
@@ -84,7 +92,10 @@
 			return null;
 		}
 
-		return ( cleanPath( parts[ 0 ] ) + PAGE_TAG + cleanPath( parts[ 1 ] ) )
+		// WordPress adds "index.php/" itself.
+		const before = cleanPath( parts[ 0 ] ).replace( /^\/*index\.php\//, '' );
+
+		return ( before + PAGE_TAG + cleanPath( parts[ 1 ] ) )
 			.replace( /(^|\/)\.+(?=\/)/g, '$1' )
 			.replace( /\/+/g, '/' )
 			.replace( /^\/|\/$/g, '' );
@@ -291,6 +302,7 @@
 
 	const save = async () => {
 		const body = new FormData( form );
+		const sent = snapshot();
 		body.set( 'action', config.action );
 
 		button.disabled = true;
@@ -304,6 +316,16 @@
 				throw new Error( ( result.data && result.data.message ) || config.i18n.failed );
 			}
 
+			showOldUrls( result.data.oldUrls );
+			testUrls = result.data.testUrls;
+
+			// Edited while saving: keep the edits, they are not saved yet.
+			if ( snapshot() !== sent ) {
+				saved = sent;
+				onChange();
+				return;
+			}
+
 			// Show what was really saved.
 			structure.value = result.data.structure;
 			if ( slug ) {
@@ -311,9 +333,7 @@
 				document.getElementById( 'cwpp_add_rewrite_rule_cb' ).checked = result.data.slugOn;
 			}
 			updatePreview();
-			showOldUrls( result.data.oldUrls );
 			saved = snapshot();
-			testUrls = result.data.testUrls;
 			updateTest();
 			runTest();
 
