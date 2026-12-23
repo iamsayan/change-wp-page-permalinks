@@ -406,6 +406,16 @@
 	amount.addEventListener( 'change', updateCoffee );
 	updateCoffee();
 
+	// The sidebar is sticky. When it is taller than the window, let it scroll
+	// until its end is in view, and keep it there.
+	const sidebar = document.querySelector( '.cwpp-sidebar' );
+	const placeSidebar = () => {
+		const top = Math.min( 56, window.innerHeight - sidebar.offsetHeight );
+		sidebar.style.setProperty( '--cwpp-sidebar-top', top + 'px' );
+	};
+	new ResizeObserver( placeSidebar ).observe( sidebar );
+	window.addEventListener( 'resize', placeSidebar );
+
 	updatePreview();
 	saved = snapshot();
 

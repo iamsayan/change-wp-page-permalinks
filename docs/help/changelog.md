@@ -7,6 +7,16 @@
 The full history is in
 [`CHANGELOG.md`](https://github.com/iamsayan/change-wp-page-permalinks/blob/master/CHANGELOG.md).
 
+## 2.0.2
+
+Not released yet.
+
+### Improvements
+
+- The sidebar of the settings screen stays in view while you scroll.
+- New buttons in the sidebar to rate the plugin or share it on X and Facebook.
+- The settings screen is a little wider on large screens.
+
 ## 2.0.1
 
 Released on December 23, 2026.

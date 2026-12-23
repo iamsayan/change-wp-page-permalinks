@@ -295,13 +295,15 @@ if ( $has_posts_page ) {
 				</div>
 				<div class="cwpp-card">
 					<h2 class="cwpp-title"><?php esc_html_e( 'Spread the word', 'change-wp-page-permalinks' ); ?></h2>
-					<p><?php esc_html_e( 'A review helps others find the plugin.', 'change-wp-page-permalinks' ); ?></p>
-					<p class="cwpp-card__actions">
-						<a class="button" href="https://wordpress.org/support/plugin/change-wp-page-permalinks/reviews/#new-post" target="_blank" rel="noopener"><?php esc_html_e( 'Write a review', 'change-wp-page-permalinks' ); ?></a>
-					</p>
+					<p><?php esc_html_e( 'A review or a share helps others find the plugin.', 'change-wp-page-permalinks' ); ?></p>
+					<div class="cwpp-share">
+						<a class="button" href="https://wordpress.org/support/plugin/change-wp-page-permalinks/reviews/?filter=5#new-post" target="_blank" rel="noopener"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span><?php esc_html_e( 'Rate 5 stars', 'change-wp-page-permalinks' ); ?></a>
+						<a class="button cwpp-share__icon" href="https://twitter.com/intent/tweet?text=Check%20out%20WP%20Page%20Permalink%20Extension%2C%20a%20%23WordPress%20plugin%20that%20adds%20.html%20or%20any%20other%20extension%20to%20page%20URLs.&amp;url=https%3A%2F%2Fwordpress.org%2Fplugins%2Fchange-wp-page-permalinks%2F&amp;via=im_sayaan" target="_blank" rel="noopener" title="<?php esc_attr_e( 'Share on X', 'change-wp-page-permalinks' ); ?>"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="screen-reader-text"><?php esc_html_e( 'Share on X', 'change-wp-page-permalinks' ); ?></span></a>
+						<a class="button cwpp-share__icon" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwordpress.org%2Fplugins%2Fchange-wp-page-permalinks%2F" target="_blank" rel="noopener" title="<?php esc_attr_e( 'Share on Facebook', 'change-wp-page-permalinks' ); ?>"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.49 0-1.955.93-1.955 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg><span class="screen-reader-text"><?php esc_html_e( 'Share on Facebook', 'change-wp-page-permalinks' ); ?></span></a>
+					</div>
 				</div>
 				<div class="cwpp-card">
-					<h2 class="cwpp-title"><?php esc_html_e( 'More plugins by Sayan Datta', 'change-wp-page-permalinks' ); ?></h2>
+					<h2 class="cwpp-title"><?php esc_html_e( 'More plugins by the author', 'change-wp-page-permalinks' ); ?></h2>
 					<ul>
 						<li><a href="https://wordpress.org/plugins/wp-last-modified-info/" target="_blank" rel="noopener">WP Last Modified Info</a></li>
 						<li><a href="https://wordpress.org/plugins/wp-auto-republish/" target="_blank" rel="noopener">RevivePress</a></li>
@@ -309,6 +311,7 @@ if ( $has_posts_page ) {
 						<li><a href="https://wordpress.org/plugins/simple-posts-ticker/" target="_blank" rel="noopener">Simple Posts Ticker</a></li>
 					</ul>
 				</div>
+				<p class="cwpp-credits">Developed with <span class="cwpp-credits__heart">♥</span> by <a href="https://www.sayandatta.co.in" target="_blank" rel="noopener">Sayan Datta</a> · <a href="https://www.sayandatta.co.in/contact/" target="_blank" rel="noopener">Hire Me</a> · <a href="https://github.com/iamsayan/change-wp-page-permalinks" target="_blank" rel="noopener">GitHub</a> · <a href="https://translate.wordpress.org/projects/wp-plugins/change-wp-page-permalinks" target="_blank" rel="noopener">Translate</a></p>
 			</aside>
 		</div>
 	</div>
