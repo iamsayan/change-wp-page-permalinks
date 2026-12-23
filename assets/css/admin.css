@@ -611,7 +611,7 @@
 }
 
 .cwpp-card p {
-	margin-top: 6px;
+	margin: 6px 0 12px;
 	color: var(--cwpp-subtle);
 }
 
