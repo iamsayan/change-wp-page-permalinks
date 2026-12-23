@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T03:28:20+00:00\n"
+"POT-Creation-Date: 2026-12-23T03:29:33+00:00\n"
 "Project-Id-Version: WP Page Permalink Extension 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/change-wp-page-permalinks\n"
 "X-Domain: change-wp-page-permalinks\n"
@@ -45,7 +45,7 @@ msgid "Is WP Page Permalink Extension useful to you? A review on WordPress.org h
 msgstr ""
 
 #: inc/Admin/AdminNotice.php:111
-#: templates/admin.php:286
+#: templates/admin.php:300
 msgid "Write a review"
 msgstr ""
 
@@ -396,17 +396,30 @@ msgid "Troubleshooting"
 msgstr ""
 
 #: templates/admin.php:283
-msgid "Support the plugin"
+#: templates/admin.php:293
+msgid "Buy me a coffee!"
 msgstr ""
 
 #: templates/admin.php:284
-msgid "It is free. A review helps others find it, and a donation supports its development."
+msgid "This plugin is free. If it is useful to you, a donation supports its development. You can donate via PayPal."
 msgstr ""
 
-#: templates/admin.php:287
-msgid "Buy me a coffee"
+#: templates/admin.php:286
+msgid "Amount"
 msgstr ""
 
 #: templates/admin.php:291
+msgid "Custom"
+msgstr ""
+
+#: templates/admin.php:297
+msgid "Spread the word"
+msgstr ""
+
+#: templates/admin.php:298
+msgid "A review helps others find the plugin."
+msgstr ""
+
+#: templates/admin.php:304
 msgid "More plugins by Sayan Datta"
 msgstr ""

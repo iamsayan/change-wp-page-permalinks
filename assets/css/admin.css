@@ -630,6 +630,33 @@
 	margin-top: 12px;
 }
 
+.cwpp-coffee {
+	display: flex;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.cwpp-admin .cwpp-coffee select,
+.cwpp-admin .cwpp-coffee .button {
+	min-height: 36px;
+	margin: 0;
+	line-height: 34px;
+}
+
+.cwpp-admin .cwpp-coffee select {
+	flex: none;
+	width: 88px;
+	padding: 0 26px 0 10px;
+	font-size: 13px;
+}
+
+.cwpp-admin .cwpp-coffee .button {
+	flex: 1;
+	padding: 0 8px;
+	text-align: center;
+	white-space: nowrap;
+}
+
 @media screen and (max-width: 1100px) {
 	.cwpp-layout {
 		grid-template-columns: minmax(0, 1fr);

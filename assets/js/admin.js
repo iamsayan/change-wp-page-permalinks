@@ -377,6 +377,15 @@
 		}
 	} );
 
+	// The donation link follows the amount. Browsers may restore an earlier choice.
+	const amount = document.getElementById( 'cwpp-coffee-amount' );
+	const coffee = document.querySelector( '.cwpp-coffee__button' );
+	const updateCoffee = () => {
+		coffee.href = coffee.dataset.link + amount.value;
+	};
+	amount.addEventListener( 'change', updateCoffee );
+	updateCoffee();
+
 	updatePreview();
 	saved = snapshot();
 

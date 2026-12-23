@@ -280,11 +280,24 @@ if ( $has_posts_page ) {
 					</ul>
 				</div>
 				<div class="cwpp-card">
-					<h2 class="cwpp-title"><?php esc_html_e( 'Support the plugin', 'change-wp-page-permalinks' ); ?></h2>
-					<p><?php esc_html_e( 'It is free. A review helps others find it, and a donation supports its development.', 'change-wp-page-permalinks' ); ?></p>
+					<h2 class="cwpp-title"><?php esc_html_e( 'Buy me a coffee!', 'change-wp-page-permalinks' ); ?></h2>
+					<p><?php esc_html_e( 'This plugin is free. If it is useful to you, a donation supports its development. You can donate via PayPal.', 'change-wp-page-permalinks' ); ?></p>
+					<div class="cwpp-coffee">
+						<label for="cwpp-coffee-amount" class="screen-reader-text"><?php esc_html_e( 'Amount', 'change-wp-page-permalinks' ); ?></label>
+						<select id="cwpp-coffee-amount">
+							<?php foreach ( range( 5, 15 ) as $amount ) : ?>
+								<option value="<?php echo esc_attr( $amount . 'usd' ); ?>" <?php selected( 10, $amount ); ?>>$<?php echo esc_html( (string) $amount ); ?></option>
+							<?php endforeach; ?>
+							<option value=""><?php esc_html_e( 'Custom', 'change-wp-page-permalinks' ); ?></option>
+						</select>
+						<a class="button button-primary cwpp-coffee__button" href="https://www.paypal.me/iamsayan/10usd" data-link="https://www.paypal.me/iamsayan/" target="_blank" rel="noopener"><?php esc_html_e( 'Buy me a coffee!', 'change-wp-page-permalinks' ); ?></a>
+					</div>
+				</div>
+				<div class="cwpp-card">
+					<h2 class="cwpp-title"><?php esc_html_e( 'Spread the word', 'change-wp-page-permalinks' ); ?></h2>
+					<p><?php esc_html_e( 'A review helps others find the plugin.', 'change-wp-page-permalinks' ); ?></p>
 					<p class="cwpp-card__actions">
 						<a class="button" href="https://wordpress.org/support/plugin/change-wp-page-permalinks/reviews/#new-post" target="_blank" rel="noopener"><?php esc_html_e( 'Write a review', 'change-wp-page-permalinks' ); ?></a>
-						<a class="button" href="https://www.paypal.me/iamsayan/" target="_blank" rel="noopener"><?php esc_html_e( 'Buy me a coffee', 'change-wp-page-permalinks' ); ?></a>
 					</p>
 				</div>
 				<div class="cwpp-card">
