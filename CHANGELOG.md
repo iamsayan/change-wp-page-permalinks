@@ -9,6 +9,7 @@ Release Date: Unreleased
 * Improved: The sidebar of the settings screen stays in view while you scroll.
 * Improved: New buttons in the sidebar to rate the plugin or share it on X and Facebook.
 * Improved: The settings screen is a little wider on large screens.
+* Improved: The **Documentation** box on the settings screen also links to the settings reference.
 
 ## 2.0.1
 Release Date: December 23, 2026

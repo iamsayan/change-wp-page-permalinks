@@ -16,6 +16,7 @@ Not released yet.
 - The sidebar of the settings screen stays in view while you scroll.
 - New buttons in the sidebar to rate the plugin or share it on X and Facebook.
 - The settings screen is a little wider on large screens.
+- The **Documentation** box on the settings screen also links to the settings reference.
 
 ## 2.0.1
 

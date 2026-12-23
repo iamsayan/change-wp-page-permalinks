@@ -273,8 +273,10 @@ if ( $has_posts_page ) {
 			<aside class="cwpp-sidebar" aria-label="<?php esc_attr_e( 'Help and support', 'change-wp-page-permalinks' ); ?>">
 				<div class="cwpp-card">
 					<h2 class="cwpp-title"><?php esc_html_e( 'Documentation', 'change-wp-page-permalinks' ); ?></h2>
+					<p><?php esc_html_e( 'Every feature and setting, explained step by step.', 'change-wp-page-permalinks' ); ?></p>
 					<ul>
 						<li><a href="<?php echo esc_url( Plugin::docs_url( 'getting-started/quick-start.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Quick start', 'change-wp-page-permalinks' ); ?></a></li>
+						<li><a href="<?php echo esc_url( Plugin::docs_url( 'settings/settings-screen.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Settings reference', 'change-wp-page-permalinks' ); ?></a></li>
 						<li><a href="<?php echo esc_url( Plugin::docs_url( 'help/faq.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'FAQ', 'change-wp-page-permalinks' ); ?></a></li>
 						<li><a href="<?php echo esc_url( Plugin::docs_url( 'help/troubleshooting.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Troubleshooting', 'change-wp-page-permalinks' ); ?></a></li>
 					</ul>
