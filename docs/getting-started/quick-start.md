@@ -5,8 +5,8 @@
 > check that they work.
 
 > [!CAUTION]
-> This changes the URL of **every page** on your site. If other sites link to
-> your pages, read [Old URLs](../features/page-urls.md#old-urls) first.
+> This changes the URL of **every page** on your site. The old URLs redirect to
+> the new ones; see [Old URLs](../features/page-urls.md#old-urls).
 
 ## Steps
 
@@ -16,7 +16,7 @@
 3. Does the URL end with `/`, as in `/about.html/`? Turn on **Remove Trailing
    Slash**.
 4. Click **Save Changes** and wait for "Changes saved."
-5. Open a page of your site. Its address now ends in `.html`.
+5. Look at the results under **Test URLs**. Each URL should say "Works".
 
 ## If the page is not found
 

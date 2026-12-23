@@ -28,7 +28,7 @@ can type any other ending. As a shortcut, type only the ending, such as
 
 > [!WARNING]
 > Many servers look for a real file when a URL ends in `.php`, and never ask
-> WordPress. Open a page after you save. See
+> WordPress. The URL test after you save tells you. See
 > [.php pages are not found](../help/troubleshooting.md#php-pages-are-not-found).
 
 ## Folders
@@ -44,9 +44,18 @@ Write the folder before `%pagename%`, as in `/pages/%pagename%`.
 
 ## Old URLs
 
-WordPress often finds the new address of an old URL by itself, but it does not
-promise it. If other sites or search engines link to your pages, add **301
-redirects** from the old URLs to the new ones with a redirect plugin.
+With **Redirect Old URLs** on, which is the default, an old page URL sends the
+visitor to the new one with a **301 redirect**. Parameters such as
+`?utm_source=` are kept.
+
+- It works for the WordPress default and for the last 10 structures you
+  replaced since version 2.1.0. The settings screen lists them.
+- It only acts when WordPress finds nothing at the old URL, so a new page or
+  post there is never hidden.
+- It needs the plugin to be active, and your server must send the old URL to
+  WordPress.
+- It does not know URLs from a site you had before WordPress, unless they fit
+  one of these structures. Use a redirect plugin for those.
 
 Your homepage keeps its address: `/`.
 

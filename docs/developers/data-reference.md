@@ -2,7 +2,7 @@
 
 > [!TIP]
 > **In short:** The settings are one option, `cwpp_cus_extension`. Its name
-> and keys are the same as in 1.x.
+> and the keys from 1.x never change.
 
 ## Settings
 
@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | `cwpp_custom_extension` | **Page URL Structure** | `/%pagename%.html`, or empty |
 | `cwpp_auto_escape_slash_page_cb` | **Remove Trailing Slash** (pages) | `1`, or not set |
+| `cwpp_redirect_old_urls` | **Redirect Old URLs** | `1` or not set: on. `0`: off |
 | `cwpp_add_rewrite_rule_cb` | **Use a Custom URL** | `1`, or not set |
 | `cwpp_add_rewrite_rule` | **Custom Slug** | `news.html`, or empty |
 | `cwpp_enable_auto_redirect` | **Redirect the Original URL** | `1`, or not set |
@@ -26,6 +27,18 @@ wp option patch update cwpp_cus_extension cwpp_custom_extension '/%pagename%.htm
 
 Values are cleaned again when they are read, so an unsafe value in the
 database is not used.
+
+## Old structures
+
+`cwpp_old_structures` is a list of the page structures that were replaced, the
+newest first, at most 10. It is not loaded on every request. Structures from
+the `cwpp/page_structure` filter are not stored.
+
+## URL test
+
+A front-end request with the parameter `cwpp_test` gets the header
+`X-Cwpp-Page` with the ID of the page WordPress shows, or `0` when it found
+nothing. It changes nothing on the site.
 
 ## Notices
 

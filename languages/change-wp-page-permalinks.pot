@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T17:21:23+00:00\n"
+"POT-Creation-Date: 2026-12-23T03:28:20+00:00\n"
 "Project-Id-Version: WP Page Permalink Extension 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/change-wp-page-permalinks\n"
 "X-Domain: change-wp-page-permalinks\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: change-wp-page-permalinks.php:3
-#: inc/Admin/SettingsPage.php:75
+#: inc/Admin/SettingsPage.php:86
 msgid "WP Page Permalink Extension"
 msgstr ""
 
@@ -45,7 +45,7 @@ msgid "Is WP Page Permalink Extension useful to you? A review on WordPress.org h
 msgstr ""
 
 #: inc/Admin/AdminNotice.php:111
-#: templates/admin.php:242
+#: templates/admin.php:286
 msgid "Write a review"
 msgstr ""
 
@@ -79,258 +79,334 @@ msgid "Settings"
 msgstr ""
 
 #: inc/Admin/PluginLinks.php:59
-#: templates/admin.php:29
-#: templates/admin.php:231
+#: templates/admin.php:38
+#: templates/admin.php:275
 msgid "Documentation"
 msgstr ""
 
 #: inc/Admin/PluginLinks.php:60
-#: templates/admin.php:30
+#: templates/admin.php:39
 msgid "Support"
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:76
+#: inc/Admin/SettingsPage.php:87
 msgid "WP Page Extension"
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:116
+#: inc/Admin/SettingsPage.php:132
 msgid "You have unsaved changes."
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:117
+#: inc/Admin/SettingsPage.php:133
 msgid "Saving…"
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:118
+#: inc/Admin/SettingsPage.php:134
 msgid "Changes saved."
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:119
+#: inc/Admin/SettingsPage.php:135
 msgid "Saved, but some settings need your attention."
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:120
+#: inc/Admin/SettingsPage.php:136
 msgid "The changes were not saved. Reload the page and try again."
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:121
+#: inc/Admin/SettingsPage.php:137
 msgid "Add %pagename% once, where the page name goes."
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:135
+#: inc/Admin/SettingsPage.php:138
+msgid "Testing…"
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:139
+msgid "Works"
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:140
+msgid "WordPress did not find this page. Click Save Changes again, then clear your caches."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:141
+msgid "This URL shows other content. Something else on your site has the same URL."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:142
+msgid "Your server answered \"not found\" without asking WordPress. Ask your host to send these URLs to WordPress, or choose another extension."
+msgstr ""
+
+#. translators: %s: HTTP status code, for example 500.
+#: inc/Admin/SettingsPage.php:144
+#, php-format
+msgid "Your server answered with error %s."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:145
+msgid "Not sure"
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:146
+msgid "Problem"
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:147
+msgid "The page opened, but the test could not confirm that it is the right one, for example because of a cache. Open the page to check."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:148
+msgid "The test could not open this URL from here. Open the page to check."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:162
 msgid "Sorry, you are not allowed to change these settings."
 msgstr ""
 
 #. translators: %s: title of a page or post.
-#: inc/Admin/SettingsPage.php:184
+#: inc/Admin/SettingsPage.php:213
 #, php-format
 msgid "\"%s\" has the same URL as your posts page, so visitors can no longer open it. Choose another slug."
 msgstr ""
 
 #. translators: 1: the %pagename% tag, 2: example structure.
-#: inc/Settings.php:167
+#: inc/Settings.php:179
 #, php-format
 msgid "The page URL structure was not changed: it needs %1$s once, as in %2$s."
 msgstr ""
 
-#: inc/Settings.php:184
+#: inc/Settings.php:198
 msgid "The custom posts page URL was turned off: it needs a slug."
 msgstr ""
 
-#: templates/admin.php:41
-msgid "Your site uses plain permalinks (?page_id=123), so these settings have no effect yet. Choose any other permalink structure first."
-msgstr ""
-
-#: templates/admin.php:42
-msgid "Open Permalinks"
-msgstr ""
-
-#: templates/admin.php:52
-msgid "Your URLs"
-msgstr ""
-
-#: templates/admin.php:55
+#: templates/admin.php:23
 msgid "Page"
 msgstr ""
 
-#: templates/admin.php:59
+#: templates/admin.php:24
 msgid "Child page"
 msgstr ""
 
-#: templates/admin.php:60
+#: templates/admin.php:24
 msgctxt "example slug"
 msgid "child-page"
 msgstr ""
 
-#: templates/admin.php:64
+#: templates/admin.php:27
 msgid "Posts page"
 msgstr ""
 
-#: templates/admin.php:69
-msgid "Turn on JavaScript to see a preview of your URLs."
+#: templates/admin.php:50
+msgid "Your site uses plain permalinks (?page_id=123), so these settings have no effect yet. Choose any other permalink structure first."
 msgstr ""
 
-#: templates/admin.php:77
-msgid "Page URLs"
+#: templates/admin.php:51
+msgid "Open Permalinks"
+msgstr ""
+
+#: templates/admin.php:62
+msgid "Your URLs"
+msgstr ""
+
+#: templates/admin.php:65
+msgid "Save your changes to test the new URLs."
+msgstr ""
+
+#: templates/admin.php:66
+msgid "Test URLs"
 msgstr ""
 
 #: templates/admin.php:78
-msgid "Applies to all pages. Posts and other content keep their URLs."
+msgid "Open the page in a new tab"
 msgstr ""
 
-#: templates/admin.php:82
-msgid "Page URL Structure"
+#: templates/admin.php:83
+msgid "Example"
 msgstr ""
 
 #: templates/admin.php:89
+msgid "Turn on JavaScript to see a preview of your URLs."
+msgstr ""
+
+#: templates/admin.php:97
+msgid "Page URLs"
+msgstr ""
+
+#: templates/admin.php:98
+msgid "Applies to all pages. Posts and other content keep their URLs."
+msgstr ""
+
+#: templates/admin.php:102
+msgid "Page URL Structure"
+msgstr ""
+
+#: templates/admin.php:109
 msgid "Common structures"
 msgstr ""
 
-#: templates/admin.php:90
+#: templates/admin.php:110
 msgid "No extension"
 msgstr ""
 
 #. translators: 1: the %pagename% tag, 2: example structure.
-#: templates/admin.php:99
+#: templates/admin.php:119
 #, php-format
 msgid "%1$s is the page name. You can add folders too, as in %2$s. Leave the field empty for the WordPress default."
 msgstr ""
 
-#: templates/admin.php:105
+#: templates/admin.php:125
 msgid "Some servers look for a real file when a URL ends in .php. Open a page after you save; if it is not found, ask your host to send .php requests for missing files to WordPress."
 msgstr ""
 
-#: templates/admin.php:111
-#: templates/admin.php:167
+#: templates/admin.php:131
+#: templates/admin.php:205
 msgid "Remove Trailing Slash"
 msgstr ""
 
-#: templates/admin.php:114
+#: templates/admin.php:134
 msgid "Your permalinks end with a slash. Turn this on to end page URLs without one."
 msgstr ""
 
-#: templates/admin.php:124
+#: templates/admin.php:142
+msgid "Redirect Old URLs"
+msgstr ""
+
+#: templates/admin.php:147
+msgid "When you change the structure, send visitors and search engines from the old page URLs to the new ones (301 redirect)."
+msgstr ""
+
+#: templates/admin.php:149
+msgid "Old structures:"
+msgstr ""
+
+#: templates/admin.php:162
 msgid "Posts Page URL"
 msgstr ""
 
-#: templates/admin.php:125
+#: templates/admin.php:163
 msgid "The page that lists your latest posts can have a URL of its own."
 msgstr ""
 
-#: templates/admin.php:130
+#: templates/admin.php:168
 msgid "Use a Custom URL"
 msgstr ""
 
-#: templates/admin.php:133
+#: templates/admin.php:171
 msgid "Off: the posts page follows the structure above, like any other page."
 msgstr ""
 
-#: templates/admin.php:138
+#: templates/admin.php:176
 msgid "Custom Slug"
 msgstr ""
 
 #. translators: 1 and 2: example slugs.
-#: templates/admin.php:148
+#: templates/admin.php:186
 #, php-format
 msgid "For example %1$s or %2$s, without folders."
 msgstr ""
 
-#: templates/admin.php:158
+#: templates/admin.php:196
 msgid "Redirect the Original URL"
 msgstr ""
 
-#: templates/admin.php:161
+#: templates/admin.php:199
 msgid "Send visitors and search engines from the original URL to the custom one (301 redirect)."
 msgstr ""
 
-#: templates/admin.php:170
+#: templates/admin.php:208
 msgid "End the posts page URL without a slash."
 msgstr ""
 
-#: templates/admin.php:176
+#: templates/admin.php:214
 msgid "Add Trailing Slash"
 msgstr ""
 
-#: templates/admin.php:179
+#: templates/admin.php:217
 msgid "End the posts page URL with a slash. Your other permalinks have none."
 msgstr ""
 
-#: templates/admin.php:186
+#: templates/admin.php:224
 msgid "Your homepage shows your latest posts, so there is no separate posts page. Choose a static homepage and a posts page to use these settings."
 msgstr ""
 
-#: templates/admin.php:187
+#: templates/admin.php:225
 msgid "Open Reading Settings"
 msgstr ""
 
-#: templates/admin.php:200
+#. translators: %s: keyboard shortcut, Ctrl+S or ⌘S.
+#: templates/admin.php:241
+#, php-format
+msgid "Press %s to save"
+msgstr ""
+
+#: templates/admin.php:244
 msgid "Save Changes"
 msgstr ""
 
-#: templates/admin.php:206
+#: templates/admin.php:250
 msgid "Common Questions"
 msgstr ""
 
-#: templates/admin.php:210
+#: templates/admin.php:254
 msgid "A page shows \"not found\" after I changed the structure."
 msgstr ""
 
-#: templates/admin.php:211
+#: templates/admin.php:255
 msgid "Clear your caching plugin first. Then click Save Changes here again: it always rebuilds the rewrite rules, even when nothing changed."
 msgstr ""
 
-#: templates/admin.php:214
+#: templates/admin.php:258
 msgid "What happens to links to my old page URLs?"
 msgstr ""
 
-#: templates/admin.php:215
-msgid "WordPress may guess the new address, but does not promise it. If other sites link to your pages, add 301 redirects from the old URLs with a redirect plugin."
+#: templates/admin.php:259
+msgid "With Redirect Old URLs on, they go to the new ones. This works for every structure your pages had since version 2.1.0, and for the WordPress default."
 msgstr ""
 
-#: templates/admin.php:218
+#: templates/admin.php:262
 msgid "Can I use an extension on some pages only?"
 msgstr ""
 
-#: templates/admin.php:219
+#: templates/admin.php:263
 msgid "No. WordPress has one structure for all pages."
 msgstr ""
 
-#: templates/admin.php:222
+#: templates/admin.php:266
 msgid "How do I go back to the default URLs?"
 msgstr ""
 
-#: templates/admin.php:223
+#: templates/admin.php:267
 msgid "Choose No extension and save, or deactivate the plugin."
 msgstr ""
 
-#: templates/admin.php:229
+#: templates/admin.php:273
 msgid "Help and support"
 msgstr ""
 
-#: templates/admin.php:233
+#: templates/admin.php:277
 msgid "Quick start"
 msgstr ""
 
-#: templates/admin.php:234
+#: templates/admin.php:278
 msgid "FAQ"
 msgstr ""
 
-#: templates/admin.php:235
+#: templates/admin.php:279
 msgid "Troubleshooting"
 msgstr ""
 
-#: templates/admin.php:239
+#: templates/admin.php:283
 msgid "Support the plugin"
 msgstr ""
 
-#: templates/admin.php:240
+#: templates/admin.php:284
 msgid "It is free. A review helps others find it, and a donation supports its development."
 msgstr ""
 
-#: templates/admin.php:243
+#: templates/admin.php:287
 msgid "Buy me a coffee"
 msgstr ""
 
-#: templates/admin.php:247
+#: templates/admin.php:291
 msgid "More plugins by Sayan Datta"
 msgstr ""

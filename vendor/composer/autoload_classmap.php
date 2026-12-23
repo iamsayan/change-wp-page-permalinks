@@ -13,10 +13,13 @@ return array(
     'Cwpp\\Admin\\SettingsPage' => $baseDir . '/inc/Admin/SettingsPage.php',
     'Cwpp\\Plugin' => $baseDir . '/inc/Plugin.php',
     'Cwpp\\Rewrite\\Attachments' => $baseDir . '/inc/Rewrite/Attachments.php',
+    'Cwpp\\Rewrite\\OldUrls' => $baseDir . '/inc/Rewrite/OldUrls.php',
     'Cwpp\\Rewrite\\PageStructure' => $baseDir . '/inc/Rewrite/PageStructure.php',
     'Cwpp\\Rewrite\\PostsPage' => $baseDir . '/inc/Rewrite/PostsPage.php',
+    'Cwpp\\Rewrite\\Redirect' => $baseDir . '/inc/Rewrite/Redirect.php',
     'Cwpp\\Rewrite\\RuleFlusher' => $baseDir . '/inc/Rewrite/RuleFlusher.php',
     'Cwpp\\Rewrite\\TrailingSlash' => $baseDir . '/inc/Rewrite/TrailingSlash.php',
+    'Cwpp\\Rewrite\\UrlTest' => $baseDir . '/inc/Rewrite/UrlTest.php',
     'Cwpp\\Service' => $baseDir . '/inc/Service.php',
     'Cwpp\\Settings' => $baseDir . '/inc/Settings.php',
 );

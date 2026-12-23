@@ -7,6 +7,16 @@
 The full history is in
 [`CHANGELOG.md`](https://github.com/iamsayan/change-wp-page-permalinks/blob/master/CHANGELOG.md).
 
+## 2.1.0
+
+Not released yet.
+
+### New
+
+- Old page URLs [redirect to the new ones](../features/page-urls.md#old-urls) (301) when you change the structure. This is on by default; turn it off with **Redirect Old URLs**.
+- [**Test URLs**](../settings/settings-screen.md#test-urls) on the settings screen opens your saved URLs and tells you if they work, or if your server never asked WordPress. It also runs after each save.
+- Save the settings with **Ctrl+S**, or **⌘S** on a Mac.
+
 ## 2.0.0
 
 Not released yet.

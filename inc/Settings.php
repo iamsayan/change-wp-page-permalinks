@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Reads and cleans the settings option.
  *
- * The option name and its keys are the ones used since version 1.x, so sites
- * keep their settings after an update.
+ * The option name and the cwpp_* keys of 1.x never change, so sites keep their
+ * settings after an update.
  */
 final class Settings {
 
@@ -28,6 +28,7 @@ final class Settings {
 	public const POSTS_CUSTOM_SLUG = 'cwpp_add_rewrite_rule_cb';
 	public const POSTS_SLUG        = 'cwpp_add_rewrite_rule';
 	public const POSTS_REDIRECT    = 'cwpp_enable_auto_redirect';
+	public const REDIRECT_OLD      = 'cwpp_redirect_old_urls';
 
 	public const TOGGLES = [
 		self::PAGE_NO_SLASH,
@@ -35,7 +36,14 @@ final class Settings {
 		self::POSTS_ADD_SLASH,
 		self::POSTS_CUSTOM_SLUG,
 		self::POSTS_REDIRECT,
+		self::REDIRECT_OLD,
 	];
+
+	/**
+	 * Switches that are on until they are turned off. Turned off, they are
+	 * saved as "0".
+	 */
+	private const ON_BY_DEFAULT = [ self::REDIRECT_OLD ];
 
 	/**
 	 * The tag WordPress replaces with the path of the page.
@@ -49,6 +57,10 @@ final class Settings {
 	 */
 	public function is_on( string $key ): bool {
 		$options = $this->all();
+
+		if ( ! isset( $options[ $key ] ) ) {
+			return in_array( $key, self::ON_BY_DEFAULT, true );
+		}
 
 		return ! empty( $options[ $key ] );
 	}
@@ -175,6 +187,8 @@ final class Settings {
 		foreach ( self::TOGGLES as $key ) {
 			if ( ! empty( $input[ $key ] ) ) {
 				$output[ $key ] = '1';
+			} elseif ( isset( $input[ $key ] ) && in_array( $key, self::ON_BY_DEFAULT, true ) ) {
+				$output[ $key ] = '0';
 			}
 		}
 

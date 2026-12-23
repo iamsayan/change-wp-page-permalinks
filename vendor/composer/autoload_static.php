@@ -28,10 +28,13 @@ class ComposerStaticInitc4f4f268d6e8452bd752d5938f7082e9
         'Cwpp\\Admin\\SettingsPage' => __DIR__ . '/../..' . '/inc/Admin/SettingsPage.php',
         'Cwpp\\Plugin' => __DIR__ . '/../..' . '/inc/Plugin.php',
         'Cwpp\\Rewrite\\Attachments' => __DIR__ . '/../..' . '/inc/Rewrite/Attachments.php',
+        'Cwpp\\Rewrite\\OldUrls' => __DIR__ . '/../..' . '/inc/Rewrite/OldUrls.php',
         'Cwpp\\Rewrite\\PageStructure' => __DIR__ . '/../..' . '/inc/Rewrite/PageStructure.php',
         'Cwpp\\Rewrite\\PostsPage' => __DIR__ . '/../..' . '/inc/Rewrite/PostsPage.php',
+        'Cwpp\\Rewrite\\Redirect' => __DIR__ . '/../..' . '/inc/Rewrite/Redirect.php',
         'Cwpp\\Rewrite\\RuleFlusher' => __DIR__ . '/../..' . '/inc/Rewrite/RuleFlusher.php',
         'Cwpp\\Rewrite\\TrailingSlash' => __DIR__ . '/../..' . '/inc/Rewrite/TrailingSlash.php',
+        'Cwpp\\Rewrite\\UrlTest' => __DIR__ . '/../..' . '/inc/Rewrite/UrlTest.php',
         'Cwpp\\Service' => __DIR__ . '/../..' . '/inc/Service.php',
         'Cwpp\\Settings' => __DIR__ . '/../..' . '/inc/Settings.php',
     );

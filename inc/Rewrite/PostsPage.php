@@ -152,13 +152,6 @@ final class PostsPage implements Service {
 			$target = user_trailingslashit( trailingslashit( $target ) . $wp_rewrite->pagination_base . '/' . $matches[1], 'paged' );
 		}
 
-		// Keep campaign tags and other parameters of the visitor's link.
-		$query = map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only copied to the new address.
-		if ( $query ) {
-			$target = add_query_arg( urlencode_deep( $query ), $target );
-		}
-
-		wp_safe_redirect( $target, 301, 'WP Page Permalink Extension' );
-		exit;
+		Redirect::to( $target );
 	}
 }

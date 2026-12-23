@@ -3,7 +3,7 @@
  * The settings screen. Included by SettingsPage::render().
  *
  * @var \Cwpp\Admin\Fields $fields Prints the form fields.
- * @var array{group: string, presets: string[], structure: string, slug: string, home: string, pretty: bool, site_slash: bool, posts_page: string, example: string} $view
+ * @var array{group: string, presets: string[], structure: string, slug: string, home: string, pretty: bool, site_slash: bool, posts_page: string, example: string, child: string, old_urls: string[], can_test: bool} $view
  * @var array<string, bool> $is_on Switches by settings key.
  *
  * @package Cwpp
@@ -17,6 +17,15 @@ use Cwpp\Settings;
 defined( 'ABSPATH' ) || exit;
 
 $has_posts_page = '' !== $view['posts_page'];
+
+// Rows of the preview: label and path. A child page may not exist yet.
+$url_rows = [
+	'page'  => [ __( 'Page', 'change-wp-page-permalinks' ), $view['example'] ],
+	'child' => [ __( 'Child page', 'change-wp-page-permalinks' ), '' !== $view['child'] ? $view['child'] : $view['example'] . '/' . _x( 'child-page', 'example slug', 'change-wp-page-permalinks' ) ],
+];
+if ( $has_posts_page ) {
+	$url_rows['posts'] = [ __( 'Posts page', 'change-wp-page-permalinks' ), $view['posts_page'] ];
+}
 ?>
 <div class="cwpp-admin">
 	<header class="cwpp-header">
@@ -49,22 +58,33 @@ $has_posts_page = '' !== $view['posts_page'];
 				<section class="cwpp-preview" aria-labelledby="cwpp-preview-title"
 					data-home="<?php echo esc_attr( $view['home'] ); ?>"
 					data-site-slash="<?php echo $view['site_slash'] ? '1' : ''; ?>">
-					<h2 id="cwpp-preview-title" class="cwpp-title"><?php esc_html_e( 'Your URLs', 'change-wp-page-permalinks' ); ?></h2>
-					<dl class="cwpp-urls">
-						<div class="cwpp-urls__row">
-							<dt><?php esc_html_e( 'Page', 'change-wp-page-permalinks' ); ?></dt>
-							<dd data-url="page" data-path="<?php echo esc_attr( rawurldecode( $view['example'] ) ); ?>"></dd>
-						</div>
-						<div class="cwpp-urls__row">
-							<dt><?php esc_html_e( 'Child page', 'change-wp-page-permalinks' ); ?></dt>
-							<dd data-url="page" data-path="<?php echo esc_attr( rawurldecode( $view['example'] ) . '/' . _x( 'child-page', 'example slug', 'change-wp-page-permalinks' ) ); ?>"></dd>
-						</div>
-						<?php if ( $has_posts_page ) : ?>
-							<div class="cwpp-urls__row">
-								<dt><?php esc_html_e( 'Posts page', 'change-wp-page-permalinks' ); ?></dt>
-								<dd data-url="posts" data-path="<?php echo esc_attr( rawurldecode( $view['posts_page'] ) ); ?>"></dd>
+					<div class="cwpp-preview__head">
+						<h2 id="cwpp-preview-title" class="cwpp-title"><?php esc_html_e( 'Your URLs', 'change-wp-page-permalinks' ); ?></h2>
+						<?php if ( $view['can_test'] ) : ?>
+							<div class="cwpp-test" hidden>
+								<span id="cwpp-test-hint" class="cwpp-test__hint" hidden><?php esc_html_e( 'Save your changes to test the new URLs.', 'change-wp-page-permalinks' ); ?></span>
+								<button type="button" class="button cwpp-test__button" aria-describedby="cwpp-test-hint"><?php esc_html_e( 'Test URLs', 'change-wp-page-permalinks' ); ?></button>
 							</div>
 						<?php endif; ?>
+					</div>
+					<dl class="cwpp-urls">
+						<?php foreach ( $url_rows as $row => [ $label, $row_path ] ) : ?>
+							<div class="cwpp-urls__row" data-row="<?php echo esc_attr( $row ); ?>">
+								<dt><?php echo esc_html( $label ); ?></dt>
+								<dd class="cwpp-urls__url">
+									<span data-url="<?php echo 'posts' === $row ? 'posts' : 'page'; ?>" data-path="<?php echo esc_attr( rawurldecode( $row_path ) ); ?>"></span>
+									<a class="cwpp-urls__open" target="_blank" rel="noopener" hidden>
+										<span class="dashicons dashicons-external" aria-hidden="true"></span>
+										<span class="screen-reader-text"><?php esc_html_e( 'Open the page in a new tab', 'change-wp-page-permalinks' ); ?></span>
+									</a>
+								</dd>
+								<dd class="cwpp-urls__result" aria-live="polite">
+									<?php if ( 'child' === $row && '' === $view['child'] ) : ?>
+										<span class="cwpp-badge"><?php esc_html_e( 'Example', 'change-wp-page-permalinks' ); ?></span>
+									<?php endif; ?>
+								</dd>
+							</div>
+						<?php endforeach; ?>
 					</dl>
 					<noscript><p><?php esc_html_e( 'Turn on JavaScript to see a preview of your URLs.', 'change-wp-page-permalinks' ); ?></p></noscript>
 				</section>
@@ -117,6 +137,24 @@ $has_posts_page = '' !== $view['posts_page'];
 						<?php else : ?>
 							<?php $fields->keep( Settings::PAGE_NO_SLASH, $is_on[ Settings::PAGE_NO_SLASH ] ? '1' : '' ); ?>
 						<?php endif; ?>
+
+						<div class="cwpp-field">
+							<label class="cwpp-field__label" for="<?php echo esc_attr( Settings::REDIRECT_OLD ); ?>"><?php esc_html_e( 'Redirect Old URLs', 'change-wp-page-permalinks' ); ?></label>
+							<div class="cwpp-field__control">
+								<?php // Sent when the switch is off: it is on by default. ?>
+								<?php $fields->keep( Settings::REDIRECT_OLD, '0' ); ?>
+								<?php $fields->toggle( Settings::REDIRECT_OLD, $is_on[ Settings::REDIRECT_OLD ], 'cwpp-old-help' ); ?>
+								<p id="cwpp-old-help" class="cwpp-help"><?php esc_html_e( 'When you change the structure, send visitors and search engines from the old page URLs to the new ones (301 redirect).', 'change-wp-page-permalinks' ); ?></p>
+								<p class="cwpp-help cwpp-old" <?php echo $view['old_urls'] ? '' : 'hidden'; ?>>
+									<?php esc_html_e( 'Old structures:', 'change-wp-page-permalinks' ); ?>
+									<span class="cwpp-old__list">
+										<?php foreach ( $view['old_urls'] as $old_structure ) : ?>
+											<code><?php echo esc_html( $old_structure ); ?></code>
+										<?php endforeach; ?>
+									</span>
+								</p>
+							</div>
+						</div>
 					</section>
 
 					<section class="cwpp-section">
@@ -197,6 +235,12 @@ $has_posts_page = '' !== $view['posts_page'];
 
 					<div class="cwpp-savebar">
 						<div class="cwpp-savebar__status" role="status" aria-live="polite"></div>
+						<span class="cwpp-savebar__hint" hidden>
+							<?php
+							/* translators: %s: keyboard shortcut, Ctrl+S or ⌘S. */
+							echo esc_html( sprintf( __( 'Press %s to save', 'change-wp-page-permalinks' ), 'Ctrl+S' ) );
+							?>
+						</span>
 						<?php submit_button( __( 'Save Changes', 'change-wp-page-permalinks' ), 'primary', 'cwpp-save', false ); ?>
 					</div>
 				</form>
@@ -212,7 +256,7 @@ $has_posts_page = '' !== $view['posts_page'];
 						</details>
 						<details>
 							<summary><?php esc_html_e( 'What happens to links to my old page URLs?', 'change-wp-page-permalinks' ); ?></summary>
-							<p><?php esc_html_e( 'WordPress may guess the new address, but does not promise it. If other sites link to your pages, add 301 redirects from the old URLs with a redirect plugin.', 'change-wp-page-permalinks' ); ?></p>
+							<p><?php esc_html_e( 'With Redirect Old URLs on, they go to the new ones. This works for every structure your pages had since version 2.1.0, and for the WordPress default.', 'change-wp-page-permalinks' ); ?></p>
 						</details>
 						<details>
 							<summary><?php esc_html_e( 'Can I use an extension on some pages only?', 'change-wp-page-permalinks' ); ?></summary>

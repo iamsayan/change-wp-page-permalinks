@@ -13,10 +13,12 @@ use Cwpp\Admin\AdminNotice;
 use Cwpp\Admin\PluginLinks;
 use Cwpp\Admin\SettingsPage;
 use Cwpp\Rewrite\Attachments;
+use Cwpp\Rewrite\OldUrls;
 use Cwpp\Rewrite\PageStructure;
 use Cwpp\Rewrite\PostsPage;
 use Cwpp\Rewrite\RuleFlusher;
 use Cwpp\Rewrite\TrailingSlash;
+use Cwpp\Rewrite\UrlTest;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -46,17 +48,20 @@ final class Plugin {
 	 */
 	private function services(): array {
 		$settings = new Settings();
+		$old_urls = new OldUrls( $settings );
 
 		$services = [
 			new PageStructure( $settings ),
 			new TrailingSlash( $settings ),
 			new PostsPage( $settings ),
 			new Attachments( $settings ),
+			$old_urls,
+			new UrlTest(),
 			new RuleFlusher(),
 		];
 
 		if ( is_admin() ) {
-			$services[] = new SettingsPage( $settings );
+			$services[] = new SettingsPage( $settings, $old_urls );
 			$services[] = new AdminNotice();
 			$services[] = new PluginLinks();
 		}

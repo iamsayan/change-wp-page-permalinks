@@ -6,9 +6,22 @@
 
 ## Your URLs
 
-A preview with a real page of your site, an example child page and, if you
-have one, your posts page. It changes while you type. The part that comes from
-your settings is in color.
+A preview with a page, a child page and, if you have one, the posts page of
+your site. It changes while you type. The part that comes from your settings is
+in color. Without a child page you see an example, marked **Example**.
+
+### Test URLs
+
+Opens the saved URLs of this box in the background and shows a result next to
+each one. It also runs after each save. Examples are not tested.
+
+| Result | What to do |
+| --- | --- |
+| **Works** | Nothing. |
+| **Problem:** Your server answered "not found" without asking WordPress | See [.php pages are not found](../help/troubleshooting.md#php-pages-are-not-found). |
+| **Problem:** WordPress did not find this page | See [All pages are not found](../help/troubleshooting.md#all-pages-are-not-found). |
+| **Problem:** This URL shows other content | Another page, post or plugin uses the same URL. Change one of them. |
+| **Not sure:** The test could not confirm or open the URL | Click the icon next to the URL to open it yourself. A cache, a firewall or a redirect to another domain can cause this. |
 
 ## Page URLs
 
@@ -16,6 +29,7 @@ your settings is in color.
 | --- | --- | --- |
 | **Page URL Structure** | The pattern for all page URLs. See [Page URLs](../features/page-urls.md). | Empty (WordPress default) |
 | **Remove Trailing Slash** | Ends page URLs without `/`. Shown when your permalinks end with one. | Off |
+| **Redirect Old URLs** | 301 redirect from the URLs of earlier structures, which are listed below the switch. See [Old URLs](../features/page-urls.md#old-urls). | On |
 
 ## Posts Page URL
 
@@ -32,8 +46,8 @@ Shown when you chose a posts page under **Settings → Reading**. See
 
 ## Save
 
-Click **Save Changes**. The bar at the bottom says "Changes saved." or lists
-what needs your attention. Each save also rebuilds the rewrite rules, the list
+Click **Save Changes**, or press **Ctrl+S** (Windows, Linux) or **⌘S** (Mac).
+The bar at the bottom says "Changes saved." or lists what needs your attention. Each save also rebuilds the rewrite rules, the list
 WordPress uses to find the page for a URL, even if you changed nothing.
 
 A setting that is hidden on your site keeps its saved value.

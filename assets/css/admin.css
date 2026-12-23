@@ -164,8 +164,8 @@
 
 .cwpp-urls__row {
 	display: grid;
-	grid-template-columns: 110px minmax(0, 1fr);
-	gap: 2px 16px;
+	grid-template-columns: 110px minmax(0, 1fr) auto;
+	gap: 4px 16px;
 	align-items: baseline;
 	padding: 10px 0;
 	border-top: 1px solid var(--cwpp-line-soft);
@@ -195,6 +195,120 @@
 .cwpp-urls__custom {
 	font-weight: 600;
 	color: var(--cwpp-accent);
+}
+
+/* URL test: a button in the head, a badge at the end of each row. */
+
+.cwpp-preview__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	min-height: 32px;
+}
+
+.cwpp-test {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.cwpp-test__hint {
+	color: var(--cwpp-subtle);
+	text-align: right;
+}
+
+.cwpp-admin .cwpp-test__button {
+	flex: none;
+	min-height: 32px;
+	padding: 0 12px;
+	line-height: 2.30769231;
+}
+
+.cwpp-urls__open {
+	color: var(--cwpp-subtle);
+	text-decoration: none;
+}
+
+.cwpp-urls__open:hover {
+	color: var(--cwpp-accent);
+}
+
+.cwpp-urls__open .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	vertical-align: -3px;
+}
+
+.cwpp-urls .cwpp-urls__result {
+	align-self: center;
+	min-height: 22px;
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 22px;
+}
+
+/* The message goes on a line of its own, below the URL. */
+.cwpp-urls__result.has-message {
+	display: contents;
+}
+
+.cwpp-urls__result p {
+	grid-column: 2 / -1;
+	max-width: 60ch;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--cwpp-muted);
+}
+
+.cwpp-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	align-self: center;
+	justify-self: end;
+	padding: 0 8px;
+	font-size: 12px;
+	line-height: 22px;
+	white-space: nowrap;
+	color: var(--cwpp-muted);
+	background: var(--cwpp-line-soft);
+	border-radius: 11px;
+}
+
+.cwpp-badge.is-ok::before,
+.cwpp-badge.is-error::before,
+.cwpp-badge.is-unsure::before {
+	margin-left: -3px;
+	font: 16px/1 dashicons;
+}
+
+.cwpp-badge.is-ok {
+	color: var(--cwpp-success);
+	background: #edfaef;
+}
+
+.cwpp-badge.is-ok::before {
+	content: "\f147";
+}
+
+.cwpp-badge.is-error {
+	color: var(--cwpp-danger);
+	background: #fcf0f1;
+}
+
+.cwpp-badge.is-error::before {
+	content: "\f335";
+}
+
+.cwpp-badge.is-unsure {
+	color: #755100;
+	background: #fcf9e8;
+}
+
+.cwpp-badge.is-unsure::before {
+	content: "\f534";
 }
 
 /* Sections and rows. */
@@ -453,6 +567,11 @@
 	margin: 0;
 }
 
+.cwpp-savebar__hint {
+	font-size: 12px;
+	color: var(--cwpp-subtle);
+}
+
 /* Questions. */
 
 .cwpp-faq {
@@ -549,9 +668,26 @@
 		font-size: 20px;
 	}
 
-	.cwpp-field,
-	.cwpp-urls__row {
+	.cwpp-field {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Label and badge on the first line, the URL below. */
+	.cwpp-urls__row {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.cwpp-urls__url {
+		grid-area: 2 / 1 / auto / -1;
+	}
+
+	.cwpp-urls__result,
+	.cwpp-urls__result .cwpp-badge {
+		grid-area: 1 / 2;
+	}
+
+	.cwpp-urls__result p {
+		grid-area: 3 / 1 / auto / -1;
 	}
 
 	.cwpp-url-input input[type="text"] {
@@ -565,6 +701,10 @@
 
 	.cwpp-preset {
 		padding: 8px 12px;
+	}
+
+	.cwpp-savebar__hint {
+		display: none;
 	}
 }
 

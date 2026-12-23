@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 2.1.0
+Release Date: Unreleased
+
+**New**
+
+* Added: Old page URLs redirect to the new ones (301) when you change the structure. This is on by default; turn it off with **Redirect Old URLs**.
+* Added: **Test URLs** on the settings screen opens your saved URLs and tells you if they work, or if your server never asked WordPress. It also runs after each save.
+* Added: Save the settings with Ctrl+S, or ⌘S on a Mac.
+
 ## 2.0.0
 Release Date: Unreleased
 

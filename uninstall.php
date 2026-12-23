@@ -13,6 +13,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 	$delete_options = static function (): void {
 		$options = [
 			'cwpp_cus_extension',
+			'cwpp_old_structures',
 			'cwpp_plugin_installed_time',
 			'cwpp_plugin_dismiss_rating_notice',
 			'cwpp_plugin_no_thanks_rating_notice',
